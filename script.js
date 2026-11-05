@@ -708,7 +708,7 @@
     ];
     let t0 = 0, points = [], timer = null, visible = false, said = -1;
     let waves = 0;
-    try { waves = Number(localStorage.getItem("bloom-waves") || 0); } catch (e) {}
+    try { waves = Math.max(0, Math.floor(Number(localStorage.getItem("bloom-waves")) || 0)); } catch (e) {}
     const showCount = () => { countEl.textContent = waves ? `Waves you've ridden on this device: ${waves}. Each one counts.` : ""; };
     showCount();
     const elapsed = () => (t0 ? (Date.now() - t0) / 1000 : 0);
@@ -1667,6 +1667,11 @@
   const rand = (a, b) => a + Math.random() * (b - a);
   let notes = null;
   try { notes = JSON.parse(localStorage.getItem("bloom-notes-v2")); } catch (e) {}
+  const num = (v, lo, hi, d) => { const n = Number(v); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : d; };
+  const clean = (n) => n && typeof n.text === "string" && n.text.trim()
+    ? { text: n.text.slice(0, 90), c: colours.some(([k]) => k === n.c) ? n.c : colours[0][0], r: num(n.r, -6, 6, 0), x: num(n.x, 0, 95, 10), y: num(n.y, 0, 95, 10) }
+    : null;
+  if (Array.isArray(notes)) notes = notes.map(clean).filter(Boolean).slice(0, 60);
   if (!Array.isArray(notes)) {
     const seed = [
       "You made it through every hard day so far.",
@@ -1678,7 +1683,7 @@
     const cols = board.clientWidth < 600 ? 2 : 3, rows = Math.ceil(seed.length / cols);
     notes = seed.map((text, i) => ({ text, c: colours[i % colours.length][0], r: rand(-3, 3), x: 3 + (i % cols) * (96 / cols) + rand(0, 4), y: 5 + Math.floor(i / cols) * (90 / rows) + rand(0, 6) }));
     // keep any notes written before notes had colours
-    try { JSON.parse(localStorage.getItem("bloom-notes") || "[]").forEach((o) => notes.push({ text: o.text, c: "butter", r: rand(-3, 3), x: o.x, y: o.y })); } catch (e) {}
+    try { JSON.parse(localStorage.getItem("bloom-notes") || "[]").forEach((o) => { const n = clean({ ...o, c: "butter", r: rand(-3, 3) }); if (n) notes.push(n); }); } catch (e) {}
   }
   const persist = () => { try { localStorage.setItem("bloom-notes-v2", JSON.stringify(notes)); } catch (e) {} };
   const place = (rec) => {
@@ -1790,7 +1795,7 @@
     };
     curEl.addEventListener("click", (e) => { const b = e.target.closest("[data-cur]"); if (!b) return; cur = b.dataset.cur; amount = null; custom.value = ""; render(); });
     amtEl.addEventListener("click", (e) => { const b = e.target.closest("[data-amt]"); if (!b) return; amount = Number(b.dataset.amt); custom.value = ""; render(); });
-    custom.addEventListener("input", () => { amount = Number(custom.value) > 0 ? Number(custom.value) : null; amtEl.querySelectorAll("[data-amt]").forEach((x) => x.setAttribute("aria-checked", "false")); });
+    custom.addEventListener("input", () => { const v = Math.round(Number(custom.value) * 100) / 100; amount = v > 0 && v <= 100000 ? v : null; amtEl.querySelectorAll("[data-amt]").forEach((x) => x.setAttribute("aria-checked", "false")); });
     const soon = () => { dmsg.textContent = "Thank you so much for thinking of it. Donations are opening very soon."; };
     document.getElementById("payPal").addEventListener("click", () => {
       if (!C.paypalMe) return soon();

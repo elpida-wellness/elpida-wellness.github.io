@@ -7,11 +7,11 @@
   <meta name="description" content="Gentle help, resources and support for anyone affected by an eating disorder. However dark it feels, morning comes.">
   <!-- Privacy: everything below is served from this site. The browser is told to block anything else,
        except YouTube thumbnails, which load only after the visitor agrees (shared/consent.js). -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https:">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https:; upgrade-insecure-requests">
   <meta name="referrer" content="no-referrer">
-  <link rel="stylesheet" href="fonts/fonts.css?v=16">
-  <link rel="stylesheet" href="style.css?v=16">
-  <script src="shared/early.js?v=16"></script>
+  <link rel="stylesheet" href="fonts/fonts.css?v=17">
+  <link rel="stylesheet" href="style.css?v=17">
+  <script src="shared/early.js?v=17"></script>
 </head>
 <body>
   <!-- Loading screen: fades out once every photo is downloaded and decoded (never longer than 8s) -->
@@ -408,7 +408,7 @@
       <div class="pantry reveal" id="pantry" role="group" aria-label="Choose foods"></div>
       <form class="food-add reveal" id="foodAdd">
         <label class="sr" for="foodInput">Add a food</label>
-        <input id="foodInput" list="foodList" placeholder="Search a food… (try dal, mango, pizza)" autocomplete="off">
+        <input id="foodInput" list="foodList" maxlength="40" placeholder="Search a food… (try dal, mango, pizza)" autocomplete="off">
         <datalist id="foodList"></datalist>
         <button class="btn btn-solid" type="submit">Add</button>
       </form>
@@ -574,7 +574,7 @@
           <p>Leave your email for an occasional check-in — a reminder to breathe, something kind to read, and new resources as they're added. <em>No diet talk, no numbers</em>, never shared with anyone. Unsubscribe any time.</p>
           <form class="stay-form" id="stayForm">
             <label class="sr" for="stayEmail">Your email</label>
-            <input id="stayEmail" name="email" type="email" required placeholder="you@example.com" autocomplete="email">
+            <input id="stayEmail" name="email" type="email" maxlength="254" required placeholder="you@example.com" autocomplete="email">
             <fieldset class="stay-opts">
               <legend class="sr">What would you like?</legend>
               <label><input type="checkbox" name="checkin" checked> Weekly kind check-in</label>
@@ -589,7 +589,7 @@
             <button class="btn btn-solid" type="submit">Sign me up</button>
           </form>
           <p class="stay-msg" id="stayMsg" aria-live="polite"></p>
-          <p class="fine">Every email has a one-click unsubscribe link, and you can ask us to delete your address at any time. Emails aren't monitored for emergencies. If you need help right now, <a href="#help">find a helpline</a>.</p>
+          <p class="fine">Every email includes a one-click unsubscribe link and our postal address, and you can ask us to delete your address at any time. Emails aren't monitored for emergencies. If you need help right now, <a href="#help">find a helpline</a>.</p>
         </div>
         <div class="donate-card reveal" id="donate">
           <p class="kar-tag">Support the project</p>
@@ -597,10 +597,11 @@
           <p>Bloom Within is free, ad-free and always will be. If it's helped you and you'd like to give something back, <em>any amount</em> keeps it running — and never feel you have to.</p>
           <div class="currency" role="radiogroup" aria-label="Currency" id="currency"></div>
           <div class="amounts" role="radiogroup" aria-label="Amount" id="amounts"></div>
-          <label class="custom-amt"><span>Or your own amount</span><span class="amt-field"><b id="curSym">$</b><input id="customAmt" type="number" min="1" step="1" inputmode="decimal" placeholder="Any amount"></span></label>
+          <label class="custom-amt"><span>Or your own amount</span><span class="amt-field"><b id="curSym">$</b><input id="customAmt" type="number" min="1" max="100000" step="1" inputmode="decimal" placeholder="Any amount"></span></label>
           <div class="donate-actions">
-            <button class="btn btn-solid" type="button" id="payPal">Give with PayPal</button>
-            <button class="btn btn-line" type="button" id="payUpi" hidden>Pay with UPI</button>
+            <button class="btn btn-solid" type="button" id="payPal">Give once with PayPal</button>
+            <button class="btn btn-line" type="button" id="payUpi" hidden>Give once with UPI</button>
+            <span class="once">One-time gift · never renews · no account needed</span>
           </div>
           <p class="stay-msg" id="donateMsg" aria-live="polite"></p>
           <p class="fine"><b>A one-time gift, never a subscription</b> — nothing renews or charges you again. You'll see the exact amount before you confirm. Payments are handled by PayPal (or your UPI app); this site never sees your card or bank details. If something goes wrong, <a href="privacy.html#contact">contact us</a> and we'll put it right. <a href="privacy.html#donations">Donation terms</a>.</p>
@@ -622,11 +623,11 @@
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/ScrollTrigger.min.js"></script>
   <script src="vendor/lenis.min.js"></script>
-  <script src="shared/helplines.js?v=16"></script>
-  <script src="shared/resources.js?v=16"></script>
-  <script src="shared/config.js?v=16"></script>
-  <script src="shared/consent.js?v=16"></script>
-  <script src="shared/sound.js?v=16"></script>
-  <script src="script.js?v=16"></script>
+  <script src="shared/helplines.js?v=17"></script>
+  <script src="shared/resources.js?v=17"></script>
+  <script src="shared/config.js?v=17"></script>
+  <script src="shared/consent.js?v=17"></script>
+  <script src="shared/sound.js?v=17"></script>
+  <script src="script.js?v=17"></script>
 </body>
 </html>
