@@ -7,8 +7,8 @@
   let ready = false;
   const isCalm = calm(document.getElementById("calmBtn"), () => { if (ready) build(); });
 
-  /* ---------- photographs (Unsplash, served at the size each screen needs) ---------- */
-  const photoURL = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=82&w=${w}`;
+  /* ---------- photographs (from Unsplash, stored on this site so visitors' browsers never contact anyone else) ---------- */
+  const photoURL = (id, w) => `images/photos/${id}-${w}.webp`;
   // your own photos (data-local) load as they are; Unsplash photos get a size for every screen
   document.querySelectorAll("img[data-local]").forEach((img) => { img.decoding = "async"; img.src = img.dataset.local; });
   const imgs = [...document.querySelectorAll("img[data-photo], img[data-local]")];
@@ -22,7 +22,7 @@
     if (!id) return;
     const fixed = Number(img.dataset.w);
     let widths, sizes;
-    if (fullscreen.has(id)) { widths = [1280, 1920, 2560, 3200, 3840]; sizes = "110vw"; }
+    if (fullscreen.has(id)) { widths = [1280, 1920, 2560, 3840]; sizes = "110vw"; }
     else if (fixed) { widths = [Math.round(fixed * 0.66), fixed]; sizes = `${Math.round(fixed / 2.6)}px`; }
     else { widths = [640, 1080, 1600]; sizes = "(max-width: 820px) 50vw, 25vw"; }
     img.sizes = sizes;
@@ -136,8 +136,8 @@
     const capable = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     if (on && capable && !mist) {
       try {
-        await loadScript("https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js");
-        await loadScript("https://cdnjs.cloudflare.com/ajax/libs/vanta/0.5.24/vanta.fog.min.js");
+        await loadScript("vendor/three.min.js");
+        await loadScript("vendor/vanta.fog.min.js");
         if (isCalm() || mist) return;
         mist = window.VANTA.FOG({
           el: "#mist", mouseControls: false, touchControls: false, gyroControls: false,
@@ -329,8 +329,8 @@
       [2, "Notice <b>2</b> things you can smell", "1748131816092-4468f57ad80e", 0.5],
       [1, "Notice <b>1</b> kind thing you can say to yourself", "1678811871679-2335c4b71d43", 0.52],
     ];
-    const photoW = Math.min(2400, Math.round(Math.max(1200, pond.clientWidth * Math.min(2, devicePixelRatio || 1))));
-    const photoURL = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=85&w=${photoW}`;
+    const photoW = pond.clientWidth * Math.min(2, devicePixelRatio || 1) > 1300 ? 2400 : 1200;
+    const photoURL = (id) => `images/photos/${id}-${photoW}.webp`;
     const loadPhoto = (id) => new Promise((res, rej) => {
       const im = new Image();
       im.crossOrigin = "anonymous";
@@ -820,11 +820,11 @@
 
   /* ---------- delay & distract: real ideas with real pictures ---------- */
   (() => {
-    const pic = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=80&w=900`;
+    const pic = (id) => `images/photos/${id}-900.webp`;
     const ideas = [
       { title: "Call or text someone", img: pic("1758876201450-cf77ab8b95bc"), text: "You don't have to explain everything. \"Can you talk for a bit?\" is enough — or just talk about anything else.", actions: [{ label: "Write a message", href: "sms:?&body=" + encodeURIComponent("Hey, can you talk for a bit? I'm having a hard moment.") }] },
       { title: "Talk it through", img: pic("1488509082528-cefbba5ad692"), text: "Use the gentle check-in below. If you'd like an AI companion, Wysa is an anonymous, evidence-based option — it's no substitute for people or for crisis care.", actions: [{ label: "Start the check-in", go: "companion" }, { label: "Wysa ↗", href: "https://www.wysa.com/", ext: true }] },
-      { title: "Dance it out", img: "https://i.ytimg.com/vi/gkstiMe2Ybs/hqdefault.jpg", text: "Put on a Just Dance video and copy the dancers. Silly, sweaty and impossible to do while thinking about food.", actions: [{ label: "Watch on YouTube ↗", href: "https://www.youtube.com/watch?v=gkstiMe2Ybs", ext: true }, { label: "More Just Dance ↗", href: "https://www.youtube.com/@justdancegame", ext: true }] },
+      { title: "Dance it out", img: "https://i.ytimg.com/vi/gkstiMe2Ybs/hqdefault.jpg", youtube: true, text: "Put on a Just Dance video and copy the dancers. Silly, sweaty and impossible to do while thinking about food.", actions: [{ label: "Watch on YouTube ↗", href: "https://www.youtube.com/watch?v=gkstiMe2Ybs", ext: true }, { label: "More Just Dance ↗", href: "https://www.youtube.com/@justdancegame", ext: true }] },
       { title: "Make a Pinterest board", img: pic("1763307411452-43cfd9f516ce"), text: "Collect things that make you feel calm, hopeful or excited — places you'd love to visit, colours, art, room ideas, future plans. Keep it free of bodies and diet content.", actions: [{ label: "Open Pinterest ↗", href: "https://www.pinterest.com/", ext: true }, { label: "How to make a board ↗", href: "https://help.pinterest.com/en/article/create-a-board", ext: true }] },
       { title: "Make something", img: pic("1593037515490-c4d56a9ff5ff"), text: "Draw, paint, colour, knit, play an instrument. Busy hands quiet a busy mind — it doesn't have to be good.", actions: [] },
       { title: "Step outside", img: pic("1758438919146-f3f59a6d2544"), text: "Walk around the block. Name five colours you can see. Fresh air and a change of scene can break the loop.", actions: [] },
@@ -836,7 +836,7 @@
       <div class="delay reveal"><p><b>Try a ten-minute delay.</b> Start the wave timer, pick something below, and check back in when it's done.</p>
       <button class="btn btn-solid" type="button" data-go="surf">Start a 10-minute delay</button></div>` +
       ideas.map((d) => `<article class="idea reveal">
-        <span class="idea-pic"><img src="${esc(d.img)}" alt="" loading="lazy"></span>
+        <span class="idea-pic${d.youtube ? " yt-thumb" : ""}"><img ${d.youtube ? "data-consent-src" : "src"}="${esc(d.img)}" alt="" loading="lazy"></span>
         <div class="idea-body"><h3>${esc(d.title)}</h3><p>${esc(d.text)}</p>
         <div class="idea-actions">${d.actions.map((a) => a.go
           ? `<button class="chip" type="button" data-go="${a.go}">${esc(a.label)}</button>`
@@ -855,15 +855,23 @@
     });
   })();
 
+  /* ---------- YouTube thumbnails: only fetched once the visitor allows it (see shared/consent.js) ---------- */
+  window.BLOOM_CONSENT.onGrant("media",
+    () => document.querySelectorAll("img[data-consent-src]").forEach((img) => { img.src = img.dataset.consentSrc; }),
+    () => document.querySelectorAll("img[data-consent-src]").forEach((img) => img.removeAttribute("src")));
+  document.addEventListener("click", (e) => { if (e.target.closest("[data-show-thumbs]")) { e.preventDefault(); window.BLOOM_CONSENT.open(); } });
+
   /* ---------- talk it through: a small, honest, scripted check-in ---------- */
   const companion = (() => {
     const logEl = document.getElementById("compLog");
     const repliesEl = document.getElementById("compReplies");
     const tree = {
       start: { say: "Hi. I'm a small script, not a person — but I'm here, and I'm not going anywhere. How are you feeling right now? Hard feelings and good ones are both welcome.",
-        options: [["Anxious or restless", "anxious"], ["Having an urge", "urge"], ["Sad or lonely", "sad"], ["Numb or empty", "numb"], ["Angry or frustrated", "angry"], ["Overwhelmed", "overwhelmed"],
+        options: [["I'm not safe right now", "crisis"], ["Anxious or restless", "anxious"], ["Having an urge", "urge"], ["Sad or lonely", "sad"], ["Numb or empty", "numb"], ["Angry or frustrated", "angry"], ["Overwhelmed", "overwhelmed"],
           ["Guilty after eating", "guilt"], ["Bored", "bored"], ["Tired", "tired"], ["I just need a distraction", "distract"],
           ["Calm", "calm"], ["Hopeful", "hopeful"], ["Proud of myself", "proud"], ["Happy", "happy"], ["Grateful", "grateful"]] },
+      crisis: { say: "Thank you for telling me. Your safety matters more than anything else right now, and you deserve a real person with you. If you might act on thoughts of hurting yourself, call your local emergency number now (112 in India and Europe, 911 in the US, 999 in the UK, 000 in Australia). Or contact a crisis line — they're free and they want to hear from you.",
+        options: [["Show me crisis lines", "#help"], ["Message someone I trust", "sms"], ["Breathe with me while I call", "#breathe"]] },
       angry: { say: "Anger makes sense — it often shows up when something matters or something isn't fair. It's allowed. Let's give it somewhere safe to go.",
         options: [["Snap some chalk", "#asmr"], ["Pop bubbles hard", "#play"], ["Dance it out", "dance"], ["Something else", "start"]] },
       overwhelmed: { say: "When everything is too much, the next step only needs to be tiny. Just this breath. Then the next one.",
@@ -1543,7 +1551,7 @@
     document.getElementById("watchGroups").innerHTML = groups.map((gr) => `<div class="watch-group reveal">
         <div class="wg-head"><div><h3>${esc(gr.title)}</h3><p>${esc(gr.note)}</p></div><a class="chip" href="${esc(gr.more[1])}" target="_blank" rel="noopener">${esc(gr.more[0])} ↗</a></div>
         <div class="vids">${gr.videos.map(([id, title, by]) => `<a class="vid" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">
-          <span class="vid-thumb"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><i class="vid-play" aria-hidden="true"></i></span>
+          <span class="vid-thumb yt-thumb"><img data-consent-src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><i class="vid-play" aria-hidden="true"></i></span>
           <span class="vid-title">${esc(title)}</span><span class="vid-by">${esc(by)}</span></a>`).join("")}</div></div>`).join("");
 
     const songs = [["Closer", "The Chainsmokers ft. Halsey"], ["Cheap Thrills", "Sia"], ["Cake by the Ocean", "DNCE"], ["Can't Stop the Feeling!", "Justin Timberlake"],
@@ -1577,7 +1585,7 @@
       `<a class="comm reveal" href="${esc(c.url)}" target="_blank" rel="noopener"><span class="logo reddit" aria-hidden="true">r/</span><h3>${esc(c.name)}</h3><p>${esc(c.desc)}</p><span class="go">Open on Reddit ↗</span></a>`).join("");
     document.getElementById("shelf").innerHTML = R.books.map((b) =>
       `<a class="book" href="${esc(b.url || `https://openlibrary.org/isbn/${b.isbn}`)}" target="_blank" rel="noopener">
-        <span class="cover"><img src="${esc(b.cover || `https://covers.openlibrary.org/b/isbn/${b.isbn}-L.jpg`)}" alt="Cover of ${esc(b.title)}" loading="lazy"></span>
+        <span class="cover"><img src="${esc(b.cover || `images/covers/${b.isbn}.jpg`)}" alt="Cover of ${esc(b.title)}" loading="lazy"></span>
         <h3>${esc(b.title)}</h3><p class="by">${esc(b.author)}</p><p>${esc(b.note)}</p></a>`).join("");
     document.getElementById("podList").innerHTML = R.podcasts.map((p) =>
       `<a class="pod reveal" href="${esc(p.url)}" target="_blank" rel="noopener">
@@ -1738,8 +1746,18 @@
   (() => {
     const C = window.BLOOM_CONFIG || {};
     const form = document.getElementById("stayForm"), smsg = document.getElementById("stayMsg");
+    const submitBtn = form.querySelector('button[type="submit"]');
+    // Adults only: we never take a child's email address without a parent's or guardian's consent.
+    const under18 = "Thank you for wanting to stay in touch. Because you're under 18, we can't take your email address without a parent's or guardian's permission, so it hasn't been saved or sent anywhere. Everything on this site works without signing up — and if things feel hard, talking to a trusted adult or a helpline can really help.";
+    form.addEventListener("change", (e) => {
+      if (e.target.name !== "age") return;
+      const child = form.age.value === "child";
+      submitBtn.disabled = child;
+      if (child) { form.email.value = ""; smsg.textContent = under18; } else if (smsg.textContent === under18) smsg.textContent = "";
+    });
     form.addEventListener("submit", (e) => {
       e.preventDefault();
+      if (form.age.value !== "adult") { form.email.value = ""; smsg.textContent = under18; return; }
       if (!C.emailFormAction) {
         smsg.textContent = "Thank you for wanting to stay in touch. Email check-ins are opening very soon — your address hasn't been saved or sent anywhere yet.";
         return;

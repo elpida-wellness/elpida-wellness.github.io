@@ -10,4 +10,14 @@ window.BLOOM_CONFIG = {
   // Optional, for India: your UPI ID (e.g. "name@okaxis") and the name people will see in their UPI app.
   upiId: "",
   upiName: "Bloom Within",
+
+  // How people reach you about their data, donations or anything else. Shown in the privacy policy.
+  contactEmail: "",
+
+  // The email service you use for check-ins (shown in the privacy policy), e.g. "Buttondown".
+  emailProvider: "",
+
+  // Analytics: leave empty. If you ever add some, use a privacy-friendly service, put its script address here,
+  // and add its domain to the Content-Security-Policy line in index.html. It only loads after a visitor agrees.
+  analyticsSrc: "",
 };

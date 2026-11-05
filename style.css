@@ -954,3 +954,55 @@ html[data-theme] .bar { background: color-mix(in srgb, var(--paper) 82%, transpa
   .palette { grid-template-columns: repeat(9, 1fr); max-width: none; gap: 8px; }
   .path { width: 48%; }
 }
+
+/* ---------- privacy ---------- */
+/* a small card, never a wall: the page (and the quick exit) stay usable while it's open */
+.consent {
+  position: fixed; left: max(16px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 96; width: min(420px, calc(100vw - 32px));
+  display: grid; gap: 10px; padding: 20px; border-radius: 22px; font-size: .92rem; line-height: 1.5;
+  background: var(--paper); color: var(--ink); border: 1px solid var(--line); box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .7); animation: pop .3s var(--ease-out);
+}
+.consent-title { font-family: var(--display); font-size: 1.2rem; font-weight: 600; }
+.consent p { color: var(--ink-soft); }
+.consent p b { color: var(--ink); }
+.consent-opts { display: grid; gap: 8px; padding: 6px 0; }
+.consent-opts label { display: flex; gap: 10px; align-items: baseline; cursor: pointer; }
+.consent-opts span { color: var(--ink-soft); font-size: .85em; }
+.consent-opts input { accent-color: var(--sun); width: 16px; height: 16px; }
+.consent-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.consent .btn { min-height: 42px; padding: 8px 18px; font-size: .92rem; }
+.consent-link { font-size: .88rem; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; color: var(--ink); }
+@media (max-width: 600px) { .consent { bottom: calc(max(16px, env(safe-area-inset-bottom)) + 62px); } }
+
+/* YouTube thumbnails stay blank until the visitor allows them */
+.yt-thumb { background: radial-gradient(circle at 30% 30%, rgba(255, 120, 160, .35), transparent 60%), radial-gradient(circle at 80% 80%, rgba(120, 140, 255, .35), transparent 60%), #1b1830; }
+.yt-thumb img:not([src]) { visibility: hidden; }
+.thumb-note { display: block; margin-top: 6px; font-size: .9em; }
+.thumb-note a { font-weight: 600; }
+
+.stay-age { border: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; }
+.stay-age legend { float: left; margin-right: 6px; font-weight: 600; font-size: .95rem; }
+.stay-age label { display: inline-flex; align-items: center; gap: 8px; font-size: .95rem; cursor: pointer; }
+.stay-age input { accent-color: var(--sun); width: 18px; height: 18px; }
+.stay-form button[disabled] { opacity: .45; cursor: not-allowed; }
+.close-inner .legal { margin-top: 14px; font-size: .9rem; }
+
+/* ---------- privacy policy page ---------- */
+.policy-page { background: radial-gradient(ellipse at 20% 0%, #1c2050, transparent 60%), #070917; }
+html[data-theme] .policy-page { background: var(--paper); }
+.policy { max-width: 46rem; margin: 0 auto; padding: 120px var(--gutter) 120px; }
+.policy h1 { font-size: clamp(2.6rem, 1.6rem + 4vw, 4.4rem); line-height: 1; margin-bottom: 18px; }
+.policy .lede { font-size: 1.15em; color: var(--ink-soft); }
+.policy b { color: var(--ink); }
+.policy section { padding-top: 40px; scroll-margin-top: 80px; }
+.policy h2 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem); line-height: 1.1; margin-bottom: 12px; }
+.policy p, .policy li { color: var(--ink-soft); margin-bottom: 12px; }
+.policy ul { padding-left: 1.2em; }
+.policy-toc { display: flex; flex-wrap: wrap; gap: 6px; margin: 26px 0 6px; }
+.policy-toc a { padding: 6px 14px; border-radius: 999px; font-size: .88rem; text-decoration: none; box-shadow: inset 0 0 0 1px var(--line); }
+.policy-table { width: 100%; border-collapse: collapse; margin: 6px 0 16px; font-size: .95rem; }
+.policy-table th, .policy-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.policy-table th { color: var(--ink); font-weight: 600; }
+.policy-table td { color: var(--ink-soft); }
+.policy-btn { margin-top: 8px; min-height: 42px; padding: 8px 18px; white-space: normal; text-align: left; }
+.policy-msg { min-height: 1.4em; font-weight: 500; }

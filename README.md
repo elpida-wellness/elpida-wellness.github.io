@@ -15,6 +15,14 @@ Plain HTML, CSS and JavaScript — no build step. Open `index.html` or host it w
 - `images/logos/` — twelve-step logos (from each fellowship's site) and podcast covers (from Spotify)
 - `videos/` — ocean footage for "Ride the wave", from Mixkit (free licence, no attribution required)
 
+## Privacy
+
+Nothing loads from another server when someone visits: fonts (`fonts/`), scripts (`vendor/`), photos (`images/photos/`,
+originally from Unsplash), book covers and videos are all stored here, and a Content-Security-Policy in `index.html`
+tells browsers to block anything else. The only exceptions — YouTube thumbnails, and analytics if you ever add some in
+`shared/config.js` — load only after a visitor agrees in the privacy card (`shared/consent.js`).
+Email sign-up is for over-18s only. The policy is `privacy.html`; fill in `contactEmail` and `emailProvider` in config.
+
 The page waits behind a loading screen until every photo is downloaded and decoded
 (8 seconds maximum, with a skip link). Photos are free-licence images from Unsplash,
 loaded from images.unsplash.com.

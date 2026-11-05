@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Bloom Within</title>
   <meta name="description" content="Gentle help, resources and support for anyone affected by an eating disorder. However dark it feels, morning comes.">
-  <link rel="preconnect" href="https://images.unsplash.com">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=Figtree:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=15">
-  <script>document.documentElement.classList.add("js", "loading");try{var t=localStorage.getItem("bloom-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <!-- Privacy: everything below is served from this site. The browser is told to block anything else,
+       except YouTube thumbnails, which load only after the visitor agrees (shared/consent.js). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https:">
+  <meta name="referrer" content="no-referrer">
+  <link rel="stylesheet" href="fonts/fonts.css?v=16">
+  <link rel="stylesheet" href="style.css?v=16">
+  <script src="shared/early.js?v=16"></script>
 </head>
 <body>
   <!-- Loading screen: fades out once every photo is downloaded and decoded (never longer than 8s) -->
@@ -294,7 +295,7 @@
     <section id="watch" class="chapter watch">
       <div class="chapter-head reveal">
         <h2>Something gentle to watch</h2>
-        <p>Guided meditations to settle, hypnotherapy to drift off to, and babies and puppies for when you just need to <em>smile</em>. Each opens on YouTube.</p>
+        <p>Guided meditations to settle, hypnotherapy to drift off to, and babies and puppies for when you just need to <em>smile</em>. Each opens on YouTube. <span class="thumb-note">To protect your privacy, thumbnails stay hidden until you <a href="#" data-show-thumbs>allow them</a>.</span></p>
       </div>
       <div class="watch-groups" id="watchGroups"></div>
       <div class="karaoke reveal" id="karaoke">
@@ -579,11 +580,16 @@
               <label><input type="checkbox" name="checkin" checked> Weekly kind check-in</label>
               <label><input type="checkbox" name="updates" checked> New resources and updates</label>
             </fieldset>
-            <label class="stay-consent"><input type="checkbox" id="stayConsent" required> I'm happy to receive these emails</label>
+            <fieldset class="stay-age">
+              <legend>How old are you?</legend>
+              <label><input type="radio" name="age" value="adult" required> 18 or older</label>
+              <label><input type="radio" name="age" value="child"> Under 18</label>
+            </fieldset>
+            <label class="stay-consent"><input type="checkbox" id="stayConsent" required> I'm happy to receive these emails, and I've read the <a href="privacy.html#email">privacy policy</a></label>
             <button class="btn btn-solid" type="submit">Sign me up</button>
           </form>
           <p class="stay-msg" id="stayMsg" aria-live="polite"></p>
-          <p class="fine">Emails aren't monitored for emergencies. If you need help right now, <a href="#help">find a helpline</a>.</p>
+          <p class="fine">Every email has a one-click unsubscribe link, and you can ask us to delete your address at any time. Emails aren't monitored for emergencies. If you need help right now, <a href="#help">find a helpline</a>.</p>
         </div>
         <div class="donate-card reveal" id="donate">
           <p class="kar-tag">Support the project</p>
@@ -597,7 +603,7 @@
             <button class="btn btn-line" type="button" id="payUpi" hidden>Pay with UPI</button>
           </div>
           <p class="stay-msg" id="donateMsg" aria-live="polite"></p>
-          <p class="fine">Payments are handled by PayPal (or your UPI app). This site never sees your card or bank details.</p>
+          <p class="fine"><b>A one-time gift, never a subscription</b> — nothing renews or charges you again. You'll see the exact amount before you confirm. Payments are handled by PayPal (or your UPI app); this site never sees your card or bank details. If something goes wrong, <a href="privacy.html#contact">contact us</a> and we'll put it right. <a href="privacy.html#donations">Donation terms</a>.</p>
         </div>
       </div>
     </section>
@@ -609,16 +615,18 @@
       <p class="close-big reveal">Recovery is possible.<br>So are you.</p>
       <p>This site offers information and support, not medical advice. Please reach out to a qualified professional.</p>
       <p>Press <kbd>Esc</kbd> twice to leave quickly. Photographs from <a href="https://unsplash.com" rel="noopener" target="_blank">Unsplash</a>.</p>
+      <p class="legal"><a href="privacy.html">Privacy policy</a> · <a href="#" data-privacy-settings>Privacy settings</a> · No ads, analytics or tracking.</p>
     </div>
   </footer>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="shared/helplines.js?v=15"></script>
-  <script src="shared/resources.js?v=15"></script>
-  <script src="shared/config.js?v=15"></script>
-  <script src="shared/sound.js?v=15"></script>
-  <script src="script.js?v=15"></script>
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/lenis.min.js"></script>
+  <script src="shared/helplines.js?v=16"></script>
+  <script src="shared/resources.js?v=16"></script>
+  <script src="shared/config.js?v=16"></script>
+  <script src="shared/consent.js?v=16"></script>
+  <script src="shared/sound.js?v=16"></script>
+  <script src="script.js?v=16"></script>
 </body>
 </html>
