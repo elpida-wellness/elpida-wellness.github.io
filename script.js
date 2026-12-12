@@ -855,6 +855,214 @@
     });
   })();
 
+  /* ---------- breaking state: small jobs for a flooded brain ---------- */
+  (() => {
+    const tabs = [...document.querySelectorAll(".bk-tabs [role=tab]")];
+    const select = (t) => {
+      tabs.forEach((x) => {
+        const on = x === t;
+        x.setAttribute("aria-selected", String(on)); x.tabIndex = on ? 0 : -1;
+        document.getElementById(x.getAttribute("aria-controls")).hidden = !on;
+      });
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => select(t));
+      t.addEventListener("keydown", (e) => {
+        const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!d) return;
+        const n = tabs[(i + d + tabs.length) % tabs.length]; select(n); n.focus();
+      });
+    });
+    const radios = (box, fn) => box.addEventListener("click", (e) => {
+      const b = e.target.closest("[role=radio]"); if (!b) return;
+      box.querySelectorAll("[role=radio]").forEach((x) => x.setAttribute("aria-checked", String(x === b)));
+      fn(b);
+    });
+    const kind = ["Yes.", "That's it.", "Good.", "Keep going.", "Right.", "You've got it."];
+    const pickKind = () => kind[Math.floor(Math.random() * kind.length)];
+
+    // count down: wrong answers never stall you — you just carry on from the right number
+    const ctNow = document.getElementById("ctNow"), ctAsk = document.getElementById("ctAsk"), ctInput = document.getElementById("ctInput");
+    const ctFb = document.getElementById("ctFeedback"), ctTrail = document.getElementById("ctTrail");
+    let from = 100, step = 7, cur = 100, trail = [];
+    const ctReset = () => {
+      cur = from; trail = [from];
+      ctNow.textContent = String(cur); ctAsk.textContent = `Take away ${step}. What's next?`;
+      ctFb.textContent = ""; ctTrail.textContent = ""; ctInput.value = "";
+    };
+    const ctAdvance = (msg) => {
+      cur -= step; trail.push(cur);
+      ctNow.textContent = String(cur);
+      ctTrail.textContent = trail.slice(-8).join(" · ");
+      if (cur - step < 0) {
+        ctAsk.textContent = "";
+        ctFb.textContent = `You made it all the way down to ${cur}. Notice your breathing now — is it a little slower? You can go again whenever you like.`;
+        S.chime();
+        return;
+      }
+      ctFb.textContent = msg;
+    };
+    radios(document.querySelector("#bkCount .bk-modes"), (b) => { [from, step] = b.dataset.count.split(",").map(Number); ctReset(); });
+    document.getElementById("ctForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (cur - step < 0) return ctReset();
+      const v = parseInt(ctInput.value, 10), want = cur - step;
+      ctInput.value = "";
+      if (Number.isNaN(v)) { ctFb.textContent = `Take your time. ${cur} take away ${step}…`; return; }
+      ctAdvance(v === want ? pickKind() : `Close — it's ${want}. That's okay, carry on from there.`);
+      S.key();
+    });
+    document.getElementById("ctShow").addEventListener("click", () => { if (cur - step < 0) return ctReset(); ctAdvance(`It's ${cur - step}. Now take away ${step} again.`); ctInput.focus(); });
+    ctReset();
+
+    // sums: no timer, no score to beat — just one at a time
+    const smNow = document.getElementById("smNow"), smInput = document.getElementById("smInput"), smFb = document.getElementById("smFeedback"), smCount = document.getElementById("smCount");
+    let level = 1, answer = 0, solved = 0;
+    const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+    const newSum = () => {
+      let a, b, op;
+      if (level === 1) { op = Math.random() < 0.5 ? "+" : "−"; a = r(2, 15); b = r(1, op === "+" ? 15 : a); }
+      else if (level === 2) { op = ["+", "−", "×"][r(0, 2)]; if (op === "×") { a = r(2, 9); b = r(2, 9); } else { a = r(12, 89); b = r(5, op === "+" ? 60 : a); } }
+      else { op = ["+", "−", "×"][r(0, 2)]; if (op === "×") { a = r(6, 19); b = r(3, 12); } else { a = r(120, 899); b = r(40, op === "+" ? 400 : a); } }
+      answer = op === "+" ? a + b : op === "−" ? a - b : a * b;
+      smNow.textContent = `${a} ${op} ${b}`;
+      smInput.value = "";
+    };
+    radios(document.querySelector("#bkSums .bk-modes"), (b) => { level = Number(b.dataset.level); smFb.textContent = ""; newSum(); });
+    document.getElementById("smForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const v = parseInt(smInput.value, 10);
+      if (Number.isNaN(v)) { smFb.textContent = "No rush. Have a go when you're ready."; return; }
+      if (v === answer) { solved++; smFb.textContent = pickKind(); S.key(); }
+      else smFb.textContent = `It was ${answer}. Here's another one.`;
+      smCount.textContent = solved ? `Sums solved: ${solved}` : "";
+      newSum();
+    });
+    document.getElementById("smSkip").addEventListener("click", () => { smFb.textContent = ""; newSum(); smInput.focus(); });
+    newSum();
+
+    // come back to now: the real date and time from this device, then one small step at a time
+    const dateEl = document.getElementById("nowDate"), stepEl = document.getElementById("nowStep"), placeBox = document.getElementById("nowPlace");
+    const placeIn = document.getElementById("placeInput"), progress = document.getElementById("nowProgress");
+    const back = document.getElementById("nowBack"), next = document.getElementById("nowNext");
+    const showDate = () => {
+      const d = new Date(), h = d.getHours();
+      const part = h < 5 ? "at night" : h < 12 ? "in the morning" : h < 17 ? "in the afternoon" : h < 21 ? "in the evening" : "at night";
+      const time = d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+      dateEl.textContent = `Today is ${d.toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long", year: "numeric" })}. It's ${time}${/[ap]\.?\s?m/i.test(time) ? "" : ` ${part}`}.`;
+    };
+    const where = () => placeIn.value.trim() || "here";
+    const steps = [
+      () => "Read the date above out loud, slowly. This is today. This is now.",
+      () => "Put both feet flat on the floor. Press down gently and feel the ground holding you up.",
+      () => "Where are you right now? Type it below, or just say it to yourself.",
+      () => `Say: "That was then. This is now. I'm in ${where()}, and right now, in this moment, I'm safe."`,
+      () => "Look around and find three things that weren't there back then. Name each one in your head.",
+      () => "Hold something with a strong feeling — something cold, rough or soft. Notice its temperature, weight and texture.",
+      () => "Breathe out slowly, longer than you breathe in. Do it three times.",
+      () => `You came back. You're in ${where()}, and it's today. Stay here as long as you need.`,
+    ];
+    let si = 0;
+    const showStep = () => {
+      showDate();
+      stepEl.textContent = steps[si]();
+      placeBox.hidden = si !== 2;
+      back.disabled = si === 0;
+      next.textContent = si === steps.length - 1 ? "Start again" : "Next";
+      progress.textContent = `${si + 1} of ${steps.length}`;
+    };
+    next.addEventListener("click", () => { si = si === steps.length - 1 ? 0 : si + 1; showStep(); });
+    back.addEventListener("click", () => { if (si > 0) { si--; showStep(); } });
+    placeIn.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); next.click(); } });
+    setInterval(showDate, 30000);
+    showStep();
+  })();
+
+  /* ---------- calm your body: havening, tapping and the butterfly hug, guided ---------- */
+  (() => {
+    // havening: one slow instruction at a time
+    const havenSteps = [
+      "Cross your arms and rest your palms on your shoulders.",
+      "Slowly stroke down from your shoulders to your elbows… then lift and start again at the top.",
+      "Keep stroking, slow and steady. Count down from 20 in your head.",
+      "Now gently rub your palms together, as if you're washing your hands.",
+      "Rest your fingertips on your forehead and stroke down over your cheeks to your chin.",
+      "Back to your arms: shoulders to elbows. Picture somewhere you feel calm.",
+      "Hum a song you like while you stroke your arms.",
+      "Notice how your body feels now. Carry on for as long as you like.",
+    ];
+    const haven = document.getElementById("haven"), hStep = document.getElementById("havenStep"), hGo = document.getElementById("havenGo");
+    let hTimer = null, hi = 0;
+    const stopHaven = () => { clearInterval(hTimer); hTimer = null; haven.classList.remove("on"); hGo.textContent = "Start guiding me"; };
+    hGo.addEventListener("click", () => {
+      if (hTimer) return stopHaven();
+      hi = 0; hStep.textContent = havenSteps[0]; haven.classList.add("on"); hGo.textContent = "Stop";
+      hTimer = setInterval(() => { hi++; if (hi >= havenSteps.length) return stopHaven(); hStep.textContent = havenSteps[hi]; }, 9000);
+    });
+
+    // EFT tapping: the points light up in order, seven taps each
+    const points = [
+      ["Side of your hand", "the fleshy edge below your little finger", 90, 86],
+      ["Top of your head", "the very top, in the middle", 50, 7],
+      ["Start of your eyebrow", "just above the inner corner of your eye", 43, 23],
+      ["Side of your eye", "on the bone at the outer corner", 31, 27],
+      ["Under your eye", "on the bone, in line with your pupil", 42, 33],
+      ["Under your nose", "between your nose and top lip", 50, 39],
+      ["Your chin", "in the dip below your bottom lip", 50, 46],
+      ["Collarbone", "just below where your collarbones meet", 41, 63],
+      ["Under your arm", "about a hand's width below your armpit", 18, 76],
+    ];
+    const dots = document.getElementById("tapDots"), name = document.getElementById("tapName"), count = document.getElementById("tapCount"), go = document.getElementById("tapGo");
+    dots.innerHTML = points.map(([n, , x, y], i) => `<i style="left:${x}%;top:${y}%" data-i="${i}" title="${esc(n)}"></i>`).join("");
+    let tTimer = null;
+    const stopTap = () => { clearInterval(tTimer); tTimer = null; dots.querySelectorAll("i").forEach((d) => d.classList.remove("now", "tap")); go.textContent = "Start tapping with me"; count.textContent = ""; };
+    go.addEventListener("click", () => {
+      if (tTimer) return stopTap();
+      let p = 0, taps = 0;
+      go.textContent = "Stop";
+      const show = () => {
+        dots.querySelectorAll("i").forEach((d, i) => d.classList.toggle("now", i === p));
+        name.innerHTML = `<b>${esc(points[p][0])}</b> — ${esc(points[p][1])}`;
+      };
+      show();
+      tTimer = setInterval(() => {
+        const d = dots.children[p];
+        d.classList.remove("tap"); void d.offsetWidth; d.classList.add("tap");
+        S.key(true);
+        taps++;
+        count.textContent = "●".repeat(taps) + "○".repeat(Math.max(0, 7 - taps));
+        if (taps >= 7) {
+          taps = 0; p++;
+          if (p >= points.length) { stopTap(); name.textContent = "One full round. Take a slow breath out. How strong is the feeling now? Go again if you'd like."; return; }
+          setTimeout(show, 300);
+        }
+      }, 650);
+    });
+
+    // butterfly hug: left, right, left, right — about one tap a second, for up to two minutes
+    const bfly = document.getElementById("butterfly"), bGo = document.getElementById("bflyGo");
+    let bTimer = null, side = 0, beats = 0;
+    const stopB = () => { clearInterval(bTimer); bTimer = null; bfly.classList.remove("l-on", "r-on"); bGo.textContent = "Tap along with me"; };
+    bGo.addEventListener("click", () => {
+      if (bTimer) return stopB();
+      beats = 0; bGo.textContent = "Stop";
+      bTimer = setInterval(() => {
+        side = 1 - side; beats++;
+        bfly.classList.toggle("l-on", side === 0); bfly.classList.toggle("r-on", side === 1);
+        S.key(true);
+        if (beats > 120) stopB();
+      }, 900);
+    });
+  })();
+
+  /* ---------- see a doctor: copy the words to say ---------- */
+  document.getElementById("docCopy").addEventListener("click", async () => {
+    const out = document.getElementById("docCopied");
+    const words = document.getElementById("docScript").textContent.replace(/^"|"$/g, "");
+    try { await navigator.clipboard.writeText(words); out.textContent = "Copied. You can paste it into a message or your notes."; }
+    catch (e) { out.textContent = "Couldn't copy here — you can show this screen to the doctor instead."; }
+  });
+
   /* ---------- YouTube thumbnails: only fetched once the visitor allows it (see shared/consent.js) ---------- */
   window.BLOOM_CONSENT.onGrant("media",
     () => document.querySelectorAll("img[data-consent-src]").forEach((img) => { img.src = img.dataset.consentSrc; }),
@@ -867,15 +1075,17 @@
     const repliesEl = document.getElementById("compReplies");
     const tree = {
       start: { say: "Hi. I'm a small script, not a person — but I'm here, and I'm not going anywhere. How are you feeling right now? Hard feelings and good ones are both welcome.",
-        options: [["I'm not safe right now", "crisis"], ["Anxious or restless", "anxious"], ["Having an urge", "urge"], ["Sad or lonely", "sad"], ["Numb or empty", "numb"], ["Angry or frustrated", "angry"], ["Overwhelmed", "overwhelmed"],
+        options: [["I'm not safe right now", "crisis"], ["Panicking or in a flashback", "panic"], ["Anxious or restless", "anxious"], ["Having an urge", "urge"], ["Sad or lonely", "sad"], ["Numb or empty", "numb"], ["Angry or frustrated", "angry"], ["Overwhelmed", "overwhelmed"],
           ["Guilty after eating", "guilt"], ["Bored", "bored"], ["Tired", "tired"], ["I just need a distraction", "distract"],
           ["Calm", "calm"], ["Hopeful", "hopeful"], ["Proud of myself", "proud"], ["Happy", "happy"], ["Grateful", "grateful"]] },
       crisis: { say: "Thank you for telling me. Your safety matters more than anything else right now, and you deserve a real person with you. If you might act on thoughts of hurting yourself, call your local emergency number now (112 in India and Europe, 911 in the US, 999 in the UK, 000 in Australia). Or contact a crisis line — they're free and they want to hear from you.",
         options: [["Show me crisis lines", "#help"], ["Message someone I trust", "sms"], ["Breathe with me while I call", "#breathe"]] },
       angry: { say: "Anger makes sense — it often shows up when something matters or something isn't fair. It's allowed. Let's give it somewhere safe to go.",
         options: [["Snap some chalk", "#asmr"], ["Pop bubbles hard", "#play"], ["Dance it out", "dance"], ["Something else", "start"]] },
+      panic: { say: "That is so frightening, and you're not alone in it. It will pass — panic peaks and fades, and flashbacks are memories, not now. Let's give your brain a small job.",
+        options: [["Count down by 7s with me", "#breaking"], ["Warm up and tap", "#body"], ["I need a real person", "#help"]] },
       overwhelmed: { say: "When everything is too much, the next step only needs to be tiny. Just this breath. Then the next one.",
-        options: [["Breathe with the sunrise", "#breathe"], ["5-4-3-2-1 on the water", "#pond"], ["Talk to a real person", "#help"]] },
+        options: [["Breaking state tools", "#breaking"], ["Breathe with the sunrise", "#breathe"], ["5-4-3-2-1 on the water", "#pond"], ["Talk to a real person", "#help"]] },
       guilt: { say: "That guilt is the eating disorder talking, not the truth. Eating is not something you have to earn or make up for. Your body needed that, and it's already saying thank you.",
         options: [["Show me what my food gave me", "#nourish"], ["Ride out an urge to compensate", "@surf"], ["Something else", "start"]] },
       bored: { say: "Boredom can make urges louder. Let's give your hands and mind something more interesting.",
@@ -928,7 +1138,7 @@
       if (tree[to]) return say(to);
       say("after");
       setTimeout(() => {
-        const target = { "#ideas": "ideas", "#help": "help", "#breathe": "breathe", "#play": "play", "#pond": "pond", "@surf": "surf", "#asmr": "asmr", "#notes": "notes", "#nourish": "nourish" }[to];
+        const target = { "#ideas": "ideas", "#help": "help", "#breathe": "breathe", "#play": "play", "#pond": "pond", "@surf": "surf", "#asmr": "asmr", "#notes": "notes", "#nourish": "nourish", "#breaking": "breaking", "#body": "body" }[to];
         if (to === "sms") location.href = "sms:?&body=" + encodeURIComponent("Hey, can you talk for a bit? I'm having a hard moment.");
         else if (to === "sms-thanks") location.href = "sms:?&body=" + encodeURIComponent("Hey, I was just thinking about you. Thank you for being in my life.");
         else if (to === "pinterest") window.open("https://www.pinterest.com/", "_blank", "noopener");

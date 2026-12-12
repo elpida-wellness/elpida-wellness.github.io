@@ -9,9 +9,9 @@
        except YouTube thumbnails, which load only after the visitor agrees (shared/consent.js). -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https:; upgrade-insecure-requests">
   <meta name="referrer" content="no-referrer">
-  <link rel="stylesheet" href="fonts/fonts.css?v=17">
-  <link rel="stylesheet" href="style.css?v=17">
-  <script src="shared/early.js?v=17"></script>
+  <link rel="stylesheet" href="fonts/fonts.css?v=18">
+  <link rel="stylesheet" href="style.css?v=18">
+  <script src="shared/early.js?v=18"></script>
 </head>
 <body>
   <!-- Loading screen: fades out once every photo is downloaded and decoded (never longer than 8s) -->
@@ -44,6 +44,8 @@
     <nav aria-label="Sections">
       <button class="pill menu" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
       <ul id="menu">
+        <li><a href="#breaking">Breaking state</a></li>
+        <li><a href="#body">Calm your body</a></li>
         <li><a href="#breathe">Breathe</a></li>
         <li><a href="#surf">Ride the urge</a></li>
         <li><a href="#distract">Distract</a></li>
@@ -53,6 +55,7 @@
         <li><a href="#watch">Watch &amp; sing</a></li>
         <li><a href="#know">Understand</a></li>
         <li><a href="#nourish">Nourish</a></li>
+        <li><a href="#doctor">See a doctor</a></li>
         <li><a href="#help">Get help</a></li>
         <li><a href="#resources">Resources</a></li>
         <li><a href="#support">Support someone</a></li>
@@ -113,6 +116,140 @@
             <span class="path-sub">Scroll to breathe and settle <span class="scroll-mouse" aria-hidden="true"><i></i></span></span>
           </a>
         </nav>
+        <a class="hero-break" href="#breaking">Panicking, overwhelmed or in a flashback? <b>Start here</b></a>
+      </div>
+    </section>
+
+    <section id="breaking" class="chapter breaking" aria-labelledby="breakingTitle">
+      <div class="chapter-head reveal">
+        <p class="kar-tag">Breaking state</p>
+        <h2 id="breakingTitle">If everything is too much right now</h2>
+        <p>A panic attack, a breakdown, a flashback, or feeling like you might come apart — this is for you. It is terrifying, and it <em>will pass</em>: most panic attacks last between 5 and 20 minutes. Give your thinking brain one small job, and your body will start to settle.</p>
+        <p class="bk-danger">If you might hurt yourself or you're in danger, <a href="#help">get help now</a> or call your local emergency number.</p>
+      </div>
+
+      <div class="bk reveal">
+        <div class="bk-tabs" role="tablist" aria-label="Choose a tool">
+          <button type="button" role="tab" id="bkTabCount" aria-controls="bkCount" aria-selected="true">Count down by 7s</button>
+          <button type="button" role="tab" id="bkTabSums" aria-controls="bkSums" aria-selected="false" tabindex="-1">Solve some sums</button>
+          <button type="button" role="tab" id="bkTabNow" aria-controls="bkNow" aria-selected="false" tabindex="-1">Come back to now</button>
+        </div>
+
+        <div class="bk-panel" role="tabpanel" id="bkCount" aria-labelledby="bkTabCount">
+          <div class="bk-modes" role="radiogroup" aria-label="Which countdown">
+            <button type="button" role="radio" data-count="100,7" aria-checked="true">100, take away 7</button>
+            <button type="button" role="radio" data-count="100,3" aria-checked="false">Easier: 100, take away 3</button>
+            <button type="button" role="radio" data-count="1000,7" aria-checked="false">Harder: 1000, take away 7</button>
+          </div>
+          <p class="bk-big" id="ctNow" aria-live="polite">100</p>
+          <p class="bk-ask" id="ctAsk">Take away 7. What's next?</p>
+          <form class="bk-answer" id="ctForm" autocomplete="off">
+            <label class="sr" for="ctInput">Your answer</label>
+            <input id="ctInput" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="Type the next number">
+            <button class="btn btn-solid" type="submit">Next</button>
+            <button class="btn btn-line" type="button" id="ctShow">Show me</button>
+          </form>
+          <p class="bk-feedback" id="ctFeedback" aria-live="polite"></p>
+          <p class="bk-trail" id="ctTrail" aria-hidden="true"></p>
+        </div>
+
+        <div class="bk-panel" role="tabpanel" id="bkSums" aria-labelledby="bkTabSums" hidden>
+          <div class="bk-modes" role="radiogroup" aria-label="How hard">
+            <button type="button" role="radio" data-level="1" aria-checked="true">Gentle</button>
+            <button type="button" role="radio" data-level="2" aria-checked="false">Steady</button>
+            <button type="button" role="radio" data-level="3" aria-checked="false">Busy brain</button>
+          </div>
+          <p class="bk-big" id="smNow" aria-live="polite"></p>
+          <form class="bk-answer" id="smForm" autocomplete="off">
+            <label class="sr" for="smInput">Your answer</label>
+            <input id="smInput" inputmode="numeric" maxlength="6" placeholder="Your answer">
+            <button class="btn btn-solid" type="submit">Check</button>
+            <button class="btn btn-line" type="button" id="smSkip">Another one</button>
+          </form>
+          <p class="bk-feedback" id="smFeedback" aria-live="polite"></p>
+          <p class="bk-trail" id="smCount"></p>
+        </div>
+
+        <div class="bk-panel" role="tabpanel" id="bkNow" aria-labelledby="bkTabNow" hidden>
+          <p class="bk-date" id="nowDate"></p>
+          <p class="bk-step" id="nowStep" aria-live="polite"></p>
+          <div class="bk-place" id="nowPlace" hidden>
+            <label for="placeInput">Where are you right now? <span>(stays on this screen — never saved)</span></label>
+            <input id="placeInput" maxlength="60" autocomplete="off" placeholder="e.g. my bedroom, the bus, my kitchen">
+          </div>
+          <div class="bk-nav">
+            <button class="btn btn-line" type="button" id="nowBack">Back</button>
+            <button class="btn btn-solid" type="button" id="nowNext">Next</button>
+            <span class="bk-progress" id="nowProgress"></span>
+          </div>
+        </div>
+      </div>
+
+      <details class="why reveal">
+        <summary>Why this works — the research</summary>
+        <ul>
+          <li><b>Counting and sums.</b> Holding numbers in your head uses the same limited "working memory" that worry and distress need. In experiments, harder mental tasks lowered how bad people felt, and brain scans showed less activity in the brain's alarm centre (the amygdala) while people worked on sums.
+            <span class="cite"><a href="https://doi.org/10.1037/1528-3542.7.4.715" target="_blank" rel="noopener">Van Dillen &amp; Koole, <i>Emotion</i>, 2007</a> · <a href="https://doi.org/10.1016/j.neuroimage.2009.01.016" target="_blank" rel="noopener">Van Dillen et al., <i>NeuroImage</i>, 2009</a></span></li>
+          <li><b>Flashbacks.</b> Busy visual tasks compete with the brain's "replay" of a traumatic memory. In trials, people who played a shape-rotating game after a trauma had fewer intrusive memories afterwards.
+            <span class="cite"><a href="https://doi.org/10.1371/journal.pone.0004153" target="_blank" rel="noopener">Holmes et al., <i>PLoS ONE</i>, 2009</a> · <a href="https://doi.org/10.1038/mp.2017.23" target="_blank" rel="noopener">Iyadurai et al., <i>Molecular Psychiatry</i>, 2018</a></span></li>
+          <li><b>Coming back to now.</b> Grounding — noticing the date, the room and your body — is a core skill in Seeking Safety, a tested therapy for people living with trauma.
+            <span class="cite"><a href="https://doi.org/10.1023/A:1024496427434" target="_blank" rel="noopener">Najavits et al., <i>Journal of Traumatic Stress</i>, 1998</a></span></li>
+          <li><b>Panic passes.</b> Most panic attacks last between 5 and 20 minutes, and slow breathing — longer out than in — helps calm the body's alarm response.
+            <span class="cite"><a href="https://www.nhs.uk/mental-health/conditions/panic-disorder/" target="_blank" rel="noopener">NHS: panic disorder</a> · <a href="https://doi.org/10.3389/fnhum.2018.00353" target="_blank" rel="noopener">Zaccaro et al., <i>Frontiers in Human Neuroscience</i>, 2018</a></span></li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="body" class="chapter body-calm">
+      <div class="chapter-head reveal">
+        <p class="kar-tag">Calm your body</p>
+        <h2>Warmth, touch and tapping</h2>
+        <p>When your mind won't listen, start with your body. Warmth and slow, steady touch tell your nervous system it's <em>safe to come down</em>. Try whichever feels kindest.</p>
+      </div>
+      <div class="calm-grid">
+        <article class="calm-card reveal">
+          <h3>Get warm</h3>
+          <p>Hold a heating pad or hot water bottle against your tummy or chest, wrap up in a blanket, have a warm shower or bath, or hold a warm drink in both hands.</p>
+          <p class="calm-safe"><b>Warm, not hot.</b> Protect your skin and never fall asleep on a heating pad. Eating disorders can make you faint in hot water — sit down if you feel light-headed, and keep the door unlocked.</p>
+          <p class="cite">Physical warmth lights up the same brain areas as feeling cared for, and warm baths eased depression in a small trial. <a href="https://doi.org/10.1177/0956797613492773" target="_blank" rel="noopener">Inagaki &amp; Eisenberger, <i>Psychological Science</i>, 2013</a> · <a href="https://doi.org/10.1186/s12906-017-1676-5" target="_blank" rel="noopener">Naumann et al., 2017</a> · <a href="https://doi.org/10.1001/jamapsychiatry.2016.1031" target="_blank" rel="noopener">Janssen et al., <i>JAMA Psychiatry</i>, 2016</a></p>
+        </article>
+
+        <article class="calm-card reveal">
+          <h3>Havening</h3>
+          <p>Slow, soothing strokes on your own skin. Follow along:</p>
+          <div class="haven" id="haven">
+            <p class="haven-step" id="havenStep" aria-live="polite">Cross your arms and rest your palms on your shoulders.</p>
+            <div class="haven-pulse" aria-hidden="true"><i></i></div>
+            <button class="btn btn-solid" type="button" id="havenGo">Start guiding me</button>
+          </div>
+          <p class="cite">In a randomised trial, one session of havening touch lowered distress and lifted mood; self-soothing touch also lowered the stress hormone cortisol. <a href="https://doi.org/10.1037/pne0000288" target="_blank" rel="noopener">Sumich et al., <i>Psychology &amp; Neuroscience</i>, 2022</a> · <a href="https://doi.org/10.1016/j.cpnec.2021.100091" target="_blank" rel="noopener">Dreisoerner et al., 2021</a></p>
+        </article>
+
+        <article class="calm-card calm-wide reveal">
+          <h3>EFT tapping</h3>
+          <p>Tap gently with two fingertips, about seven times on each point, while you say: <em>"Even though I feel this, I'm okay right now."</em></p>
+          <div class="tap-guide">
+            <svg class="tap-figure" viewBox="0 0 220 260" aria-hidden="true">
+              <path class="tap-body" d="M110 18c30 0 50 22 50 54s-20 58-50 58-50-26-50-58 20-54 50-54zM70 150c-24 8-40 26-44 60l-4 50h176l-4-50c-4-34-20-52-44-60-12 10-26 14-40 14s-28-4-40-14z"/>
+              <path class="tap-face" d="M92 66h10M118 66h10M104 96q6 6 12 0"/>
+            </svg>
+            <div class="tap-dots" id="tapDots"></div>
+            <div class="tap-side">
+              <p class="tap-name" id="tapName" aria-live="polite">Press start, then tap where the light glows.</p>
+              <p class="tap-count" id="tapCount" aria-hidden="true"></p>
+              <button class="btn btn-solid" type="button" id="tapGo">Start tapping with me</button>
+            </div>
+          </div>
+          <p class="cite">Trials found EFT lowered anxiety and cortisol, though researchers still debate whether the exact points matter or the calm, focused attention does. <a href="https://doi.org/10.1097/NMD.0b013e31826b9fc1" target="_blank" rel="noopener">Church et al., 2012</a> · <a href="https://doi.org/10.1097/NMD.0000000000000483" target="_blank" rel="noopener">Clond, meta-analysis, 2016</a> (both <i>Journal of Nervous and Mental Disease</i>)</p>
+        </article>
+
+        <article class="calm-card reveal">
+          <h3>Butterfly hug</h3>
+          <p>Cross your arms over your chest so your hands rest below your collarbones. Tap left, then right, slowly — like a heartbeat. Breathe out as you tap. Or tap your knees, left and right.</p>
+          <div class="butterfly" id="butterfly" aria-hidden="true"><i class="l"></i><i class="r"></i></div>
+          <button class="btn btn-line" type="button" id="bflyGo">Tap along with me</button>
+          <p class="cite">Created to help people after disasters. Research on it is still small, so think of it as a gentle extra — like the self-soothing touch studied above.</p>
+        </article>
       </div>
     </section>
 
@@ -449,6 +586,48 @@
 
     <figure class="band"><img data-photo="1546473491-cc3f5bba6705" alt=""><figcaption class="band-quote"><p>Feeding yourself is <em>an act of courage.</em><br>Every meal counts.</p></figcaption></figure>
 
+    <section id="doctor" class="chapter doctor">
+      <div class="chapter-head reveal">
+        <p class="kar-tag">See a doctor</p>
+        <h2>Get your body checked — even if you feel fine</h2>
+        <p>Eating disorders can quietly affect your heart, your blood, your bones and the minerals your body runs on, like potassium and sodium. That can happen <em>at any weight</em> — including "normal" or higher weights — and even when you feel okay. A family doctor or GP can check, and many problems are easier to fix when they're caught early.</p>
+      </div>
+      <div class="doc-grid">
+        <div class="doc-card reveal">
+          <h3>What a check-up may include</h3>
+          <ul class="doc-list">
+            <li><b>Blood tests</b> — blood count, salts and minerals (like potassium, sodium, phosphate and magnesium), kidney and liver function, blood sugar, and levels such as iron and vitamins</li>
+            <li><b>Your heart</b> — pulse, blood pressure, and sometimes a quick, painless heart tracing (ECG)</li>
+            <li><b>A gentle conversation</b> about your eating, your mood and how you're coping</li>
+          </ul>
+          <p class="doc-note">You can ask not to see your weight, or to be weighed facing away. You don't have to be underweight to deserve this care.</p>
+        </div>
+        <div class="doc-card reveal">
+          <h3>Not sure what to say?</h3>
+          <p>You can read this out, or show it on your phone:</p>
+          <blockquote class="doc-script" id="docScript">"I think I might have an eating disorder and I'd like some help. Could I have some blood tests and a check of my heart, please?"</blockquote>
+          <button class="btn btn-line" type="button" id="docCopy">Copy these words</button>
+          <p class="doc-copied" id="docCopied" aria-live="polite"></p>
+          <ul class="doc-list">
+            <li>Write down what's been happening before you go.</li>
+            <li>Take someone you trust, if you'd like.</li>
+            <li>If you don't feel listened to, it's okay to ask for a second appointment or a different doctor.</li>
+          </ul>
+        </div>
+        <div class="doc-card doc-urgent reveal">
+          <h3>Go to emergency care straight away if you have</h3>
+          <ul class="doc-list">
+            <li>fainting or collapsing</li>
+            <li>chest pain, or a heartbeat that's racing, pounding or irregular</li>
+            <li>confusion, or feeling extremely weak or dizzy</li>
+            <li>vomiting blood</li>
+          </ul>
+          <p>Call your local emergency number — 112 in India and Europe, 911 in the US, 999 in the UK, 000 in Australia.</p>
+        </div>
+      </div>
+      <p class="source reveal">Based on <a href="https://www.nice.org.uk/guidance/ng69" target="_blank" rel="noopener">NICE guideline NG69 on eating disorders</a>, the Royal College of Psychiatrists' <a href="https://www.rcpsych.ac.uk/improving-care/campaigning-for-better-mental-health-policy/college-reports/2022-college-reports/cr233" target="_blank" rel="noopener">Medical emergencies in eating disorders (MEED)</a> guidance, <a href="https://www.beateatingdisorders.org.uk/get-information-and-support/get-help-for-myself/going-to-the-doctor/" target="_blank" rel="noopener">Beat's guide to going to the doctor</a> and <a href="https://doi.org/10.1097/01.yco.0000228768.79097.3e" target="_blank" rel="noopener">Mitchell &amp; Crow, <i>Current Opinion in Psychiatry</i>, 2006</a>. This is general information, not medical advice — your doctor will decide which checks you need.</p>
+    </section>
+
     <section id="help" class="chapter">
       <div class="chapter-head reveal">
         <h2>Help is one message away</h2>
@@ -623,11 +802,11 @@
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/ScrollTrigger.min.js"></script>
   <script src="vendor/lenis.min.js"></script>
-  <script src="shared/helplines.js?v=17"></script>
-  <script src="shared/resources.js?v=17"></script>
-  <script src="shared/config.js?v=17"></script>
-  <script src="shared/consent.js?v=17"></script>
-  <script src="shared/sound.js?v=17"></script>
-  <script src="script.js?v=17"></script>
+  <script src="shared/helplines.js?v=18"></script>
+  <script src="shared/resources.js?v=18"></script>
+  <script src="shared/config.js?v=18"></script>
+  <script src="shared/consent.js?v=18"></script>
+  <script src="shared/sound.js?v=18"></script>
+  <script src="script.js?v=18"></script>
 </body>
 </html>
