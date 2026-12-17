@@ -10,7 +10,7 @@ window.BLOOM_CONFIG = {
   // Both only send donors to PayPal's own secure page; neither gives anyone access to your account.
   //   paypalMe: your PayPal.me name, the part after paypal.me/ (e.g. "elpidahope").
   //   paypalDonateButtonId: the ID PayPal gives you when you create a Donate button (e.g. "ABC123XYZ").
-  paypalMe: "",
+  paypalMe: "lcw4164",
   paypalDonateButtonId: "",
 
   // Optional, for India: your UPI ID (e.g. "name@okaxis") and the name people will see in their UPI app.
