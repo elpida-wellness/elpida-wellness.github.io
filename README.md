@@ -30,3 +30,13 @@ The page waits behind a loading screen until every photo is downloaded and decod
 loaded from images.unsplash.com.
 
 Re-check the helpline numbers in `shared/helplines.js` every few months.
+
+## Security
+
+- Everything the page needs is served from this repository, and a Content-Security-Policy blocks any other source;
+  forms may only submit to this site (add your email service to `form-action` when you switch sign-ups on).
+- Nothing a visitor types is ever turned into code; saved settings are validated before use.
+- The page refuses to be shown inside another site's frame.
+- Vendor libraries in `vendor/` are the official published files (GSAP 3.12.5, Lenis 1.1.13, three.js r134, Vanta 0.5.24).
+- On GitHub: secret scanning and push protection are on, and a ruleset stops `main` from being deleted or force-overwritten.
+- Never put passwords, API keys or a personal email address in this repository — it is public.
