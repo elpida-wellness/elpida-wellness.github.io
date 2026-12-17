@@ -18,7 +18,7 @@ window.BLOOM_CONFIG = {
   upiName: "Elpida",
 
   // How people reach you about their data, donations or anything else. Shown in the privacy policy.
-  contactEmail: "",
+  contactEmail: "elpida.wellness@gmail.com",
 
   // The email service you use for check-ins (shown in the privacy policy), e.g. "Buttondown".
   emailProvider: "",
