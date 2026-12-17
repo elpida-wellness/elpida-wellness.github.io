@@ -2,8 +2,8 @@
 // Effects and music each have their own switch, and one button turns everything off.
 window.BLOOM_SOUND = (() => {
   const st = { sfx: true, music: false, vol: 0.7 };
-  try { Object.assign(st, JSON.parse(localStorage.getItem("bloom-sound") || "{}")); } catch (e) {}
-  const save = () => { try { localStorage.setItem("bloom-sound", JSON.stringify(st)); } catch (e) {} };
+  try { Object.assign(st, JSON.parse(localStorage.getItem("elpida-sound") || "{}")); } catch (e) {}
+  const save = () => { try { localStorage.setItem("elpida-sound", JSON.stringify(st)); } catch (e) {} };
   const subs = [];
   const changed = () => { save(); subs.forEach((fn) => fn(st)); };
 

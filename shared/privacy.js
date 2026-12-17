@@ -14,7 +14,7 @@
   document.getElementById("clearData").addEventListener("click", () => {
     let n = 0;
     try {
-      Object.keys(localStorage).filter((k) => k.startsWith("bloom-")).forEach((k) => { localStorage.removeItem(k); n++; });
+      Object.keys(localStorage).filter((k) => k.startsWith("elpida-")).forEach((k) => { localStorage.removeItem(k); n++; });
     } catch (e) {}
     document.getElementById("clearMsg").textContent = n
       ? "Done. Everything Elpida saved on this device has been deleted."

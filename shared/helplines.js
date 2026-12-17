@@ -51,12 +51,12 @@ window.BLOOM_COMMON = {
   },
   calm(button, onChange) {
     let on = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    try { const s = localStorage.getItem("bloom-calm"); if (s !== null) on = s === "1"; } catch (e) {}
+    try { const s = localStorage.getItem("elpida-calm"); if (s !== null) on = s === "1"; } catch (e) {}
     const apply = () => {
       document.documentElement.classList.toggle("calm", on);
       button.setAttribute("aria-pressed", String(on));
       button.textContent = on ? "Calm mode on" : "Calm mode";
-      try { localStorage.setItem("bloom-calm", on ? "1" : "0"); } catch (e) {}
+      try { localStorage.setItem("elpida-calm", on ? "1" : "0"); } catch (e) {}
       onChange && onChange(on);
     };
     button.addEventListener("click", () => { on = !on; apply(); });

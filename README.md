@@ -1,6 +1,6 @@
 # Elpida (ελπίδα)
 
-*Hope, one gentle step at a time.* Elpida is Greek for hope.
+*Rekindling Hope.* Elpida is Greek for hope.
 
 A gentle help-and-resources site for people affected by eating disorders. Real sky photographs
 crossfade from midnight to morning as you scroll.

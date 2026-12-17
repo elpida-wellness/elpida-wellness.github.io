@@ -266,7 +266,7 @@
     const i = themes.findIndex(([k]) => k === (root.dataset.theme || "dark"));
     const next = themes[(i + 1) % themes.length][0];
     if (next === "dark") delete root.dataset.theme; else root.dataset.theme = next;
-    try { localStorage.setItem("bloom-theme", next === "dark" ? "" : next); } catch (e) {}
+    try { localStorage.setItem("elpida-theme", next === "dark" ? "" : next); } catch (e) {}
     showTheme();
   });
   showTheme();
@@ -708,7 +708,7 @@
     ];
     let t0 = 0, points = [], timer = null, visible = false, said = -1;
     let waves = 0;
-    try { waves = Math.max(0, Math.floor(Number(localStorage.getItem("bloom-waves")) || 0)); } catch (e) {}
+    try { waves = Math.max(0, Math.floor(Number(localStorage.getItem("elpida-waves")) || 0)); } catch (e) {}
     const showCount = () => { countEl.textContent = waves ? `Waves you've ridden on this device: ${waves}. Each one counts.` : ""; };
     showCount();
     const elapsed = () => (t0 ? (Date.now() - t0) / 1000 : 0);
@@ -746,7 +746,7 @@
       clearInterval(timer);
       const s = elapsed(), first = points[0].v, last = points[points.length - 1].v, peak = Math.max(...points.map((p) => p.v));
       msgEl.textContent = `You rode it for ${fmt(s)}. It went from ${first}${peak > first ? `, up to ${peak},` : ""} to ${last}. That's a wave you didn't have to obey.`;
-      waves++; try { localStorage.setItem("bloom-waves", String(waves)); } catch (e) {}
+      waves++; try { localStorage.setItem("elpida-waves", String(waves)); } catch (e) {}
       showCount();
       t0 = 0; startBtn.hidden = false; startBtn.textContent = "Ride another wave"; logBtn.hidden = true; doneBtn.hidden = true;
       stage.classList.remove("riding");
@@ -1737,7 +1737,7 @@
         c.getContext("2d").drawImage(img, 0, 0);
         c.toBlob((blob) => {
           const a = document.createElement("a");
-          a.href = URL.createObjectURL(blob); a.download = `bloom-${page}.png`;
+          a.href = URL.createObjectURL(blob); a.download = `elpida-${page}.png`;
           document.body.appendChild(a); a.click(); a.remove();
           setTimeout(() => URL.revokeObjectURL(a.href), 2000);
         });
@@ -1876,7 +1876,7 @@
   const colourOf = (c) => (colours.find(([k]) => k === c) || colours[0])[1];
   const rand = (a, b) => a + Math.random() * (b - a);
   let notes = null;
-  try { notes = JSON.parse(localStorage.getItem("bloom-notes-v2")); } catch (e) {}
+  try { notes = JSON.parse(localStorage.getItem("elpida-notes")); } catch (e) {}
   const num = (v, lo, hi, d) => { const n = Number(v); return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : d; };
   const clean = (n) => n && typeof n.text === "string" && n.text.trim()
     ? { text: n.text.slice(0, 90), c: colours.some(([k]) => k === n.c) ? n.c : colours[0][0], r: num(n.r, -6, 6, 0), x: num(n.x, 0, 95, 10), y: num(n.y, 0, 95, 10) }
@@ -1892,10 +1892,8 @@
     ];
     const cols = board.clientWidth < 600 ? 2 : 3, rows = Math.ceil(seed.length / cols);
     notes = seed.map((text, i) => ({ text, c: colours[i % colours.length][0], r: rand(-3, 3), x: 3 + (i % cols) * (96 / cols) + rand(0, 4), y: 5 + Math.floor(i / cols) * (90 / rows) + rand(0, 6) }));
-    // keep any notes written before notes had colours
-    try { JSON.parse(localStorage.getItem("bloom-notes") || "[]").forEach((o) => { const n = clean({ ...o, c: "butter", r: rand(-3, 3) }); if (n) notes.push(n); }); } catch (e) {}
   }
-  const persist = () => { try { localStorage.setItem("bloom-notes-v2", JSON.stringify(notes)); } catch (e) {} };
+  const persist = () => { try { localStorage.setItem("elpida-notes", JSON.stringify(notes)); } catch (e) {} };
   const place = (rec) => {
     const n = document.createElement("div");
     n.className = "note";

@@ -3,7 +3,7 @@
 // Optional extras — YouTube thumbnails, and analytics only if you ever add some in config.js —
 // load only after the visitor says yes, and stop again when they say no.
 window.BLOOM_CONSENT = (() => {
-  const KEY = "bloom-consent";
+  const KEY = "elpida-consent";
   const C = window.BLOOM_CONFIG || {};
   const hasAnalytics = !!C.analyticsSrc;
   let state = null;
