@@ -1230,8 +1230,31 @@
         ${speeds}<div class="lg-again"><button class="btn btn-solid" id="lgPlay">Play again</button><button class="btn btn-line" type="button" data-go="surf">Ride the wave</button></div>`;
       startEl.hidden = false;
       document.getElementById("lgPlay").addEventListener("click", play);
+      startIdle();
     };
+    // before you play (and between rounds): lit lanterns drift slowly up behind the start screen
+    let idleL = [], idleOn = false, idleT = 0;
+    const idleLantern = (anywhere) => {
+      const s = 22 + Math.random() * 22;
+      return { x: s + Math.random() * (W() - s * 2), y: anywhere ? Math.random() * H() : H() + s, s, vy: 14 + Math.random() * 20, sway: Math.random() * 6, lit: 1, fade: 0 };
+    };
+    const idleFrame = (now) => {
+      if (playing || !visible || document.hidden) { idleOn = false; return; }
+      const dt = Math.min(0.05, (now - (idleT || now)) / 1000); idleT = now;
+      const still = isCalm();
+      if (idleL.length < 9) idleL.push(idleLantern(idleL.length < 7));
+      g.clearRect(0, 0, W(), H());
+      idleL.forEach((l, i) => {
+        if (!still) l.y -= l.vy * dt;
+        if (l.y < -l.s * 2) idleL[i] = idleLantern(false);
+        drawLantern(l, now / 1000);
+      });
+      if (still) { idleOn = false; return; }
+      requestAnimationFrame(idleFrame);
+    };
+    const startIdle = () => { if (!idleOn && !playing && visible) { idleOn = true; idleT = 0; requestAnimationFrame(idleFrame); } };
     function play() {
+      idleL = []; idleOn = false;
       size(); lanterns = []; sparks = []; score = 0; scoreEl.textContent = "0 lanterns freed";
       startEl.hidden = true; playing = true; pausedAt = 0; t0 = last = performance.now(); nextSpawn = 0;
       requestAnimationFrame(frame);
@@ -1250,12 +1273,17 @@
         }
       }
     });
-    new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) { size(); resume(); } }).observe(box);
-    window.addEventListener("resize", size);
+    new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible) { size(); resume(); startIdle(); } }).observe(box);
+    window.addEventListener("resize", () => { size(); idleL = []; });
 
     const grid = document.getElementById("bubbleGrid");
     const fill = () => {
-      grid.innerHTML = Array.from({ length: 48 }, (_, i) => { const sz = Math.random(); return `<button class="bubble" type="button" aria-label="Bubble" data-sz="${sz.toFixed(2)}" style="--i:${i};--sz:${(0.74 + sz * 0.26).toFixed(2)}"></button>`; }).join("");
+      // a soft rainbow that runs diagonally across the sheet, starting from a new colour each time
+      const start = Math.floor(Math.random() * 360);
+      grid.innerHTML = Array.from({ length: 48 }, (_, i) => {
+        const sz = Math.random(), hue = Math.round(start + (i % 6) * 18 + Math.floor(i / 6) * 12) % 360;
+        return `<button class="bubble" type="button" aria-label="Bubble" data-sz="${sz.toFixed(2)}" style="--i:${i};--sz:${(0.74 + sz * 0.26).toFixed(2)};--c:hsl(${hue} 90% 70%)"></button>`;
+      }).join("");
     };
     grid.addEventListener("pointerdown", (e) => {
       const b = e.target.closest(".bubble");
