@@ -1118,12 +1118,17 @@
       logEl.scrollTop = logEl.scrollHeight;
       return p;
     };
+    // the little sun face: it talks while the script is typing and bounces when you reply
+    const buddy = document.getElementById("buddy");
+    const cheer = () => { buddy.classList.remove("happy"); void buddy.getBoundingClientRect(); buddy.classList.add("happy"); };
     const say = (key) => {
       const node = tree[key];
       busy = true; repliesEl.innerHTML = "";
       const typing = add("bot typing", "…");
+      buddy.classList.add("talking");
       setTimeout(() => {
         typing.remove(); add("bot", node.say); busy = false;
+        setTimeout(() => buddy.classList.remove("talking"), 1400); // keeps "speaking" a moment as the words appear
         repliesEl.innerHTML = node.options.map(([label, go]) => `<button class="chip" type="button" data-to="${go}">${esc(label)}</button>`).join("");
       }, 650);
     };
@@ -1131,6 +1136,7 @@
       const b = e.target.closest("[data-to]"); if (!b || busy) return;
       const to = b.dataset.to;
       add("me", b.textContent);
+      cheer();
       if (tree[to]) return say(to);
       say("after");
       setTimeout(() => {

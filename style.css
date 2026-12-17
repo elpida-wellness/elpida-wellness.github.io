@@ -1167,3 +1167,22 @@ html[data-theme] .bar .wordmark, html.day .bar .wordmark { background-image: lin
 .hero-more { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; }
 .hero-more .hero-break { margin-top: 0; }
 .hero-learn { background: rgba(255, 255, 255, .12); }
+
+/* ---------- the friendly sun face beside "Talk it through" ---------- */
+.comp-head { display: flex; align-items: center; gap: 16px; margin-bottom: 4px; }
+.comp-title { flex: 1; min-width: 0; }
+.buddy { flex: none; width: clamp(64px, 12vw, 88px); height: auto; overflow: visible; }
+.buddy-body { transform-origin: 50px 90px; animation: buddy-bob 3.6s ease-in-out infinite; }
+@keyframes buddy-bob { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-4px) rotate(2deg); } }
+.buddy-glow { fill: #ffc56b; opacity: .25; transform-origin: 50px 50px; animation: buddy-glow 3.6s ease-in-out infinite; }
+@keyframes buddy-glow { 50% { transform: scale(1.08); opacity: .4; } }
+.buddy-eye { transform-box: fill-box; transform-origin: center; animation: buddy-blink 4.5s infinite; }
+@keyframes buddy-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+.buddy-eyes { animation: buddy-look 9s ease-in-out infinite; }
+@keyframes buddy-look { 0%, 30%, 100% { transform: translateX(0); } 40%, 52% { transform: translateX(3px); } 62%, 74% { transform: translateX(-3px); } }
+.buddy-talk { opacity: 0; transform-box: fill-box; transform-origin: center; }
+.buddy.talking .buddy-smile { opacity: 0; }
+.buddy.talking .buddy-talk { opacity: 1; animation: buddy-talk .32s ease-in-out infinite alternate; }
+@keyframes buddy-talk { from { transform: scaleY(.35); } to { transform: scaleY(1); } }
+.buddy.happy .buddy-body { animation: buddy-hop .6s cubic-bezier(.3, 1.6, .5, 1), buddy-bob 3.6s ease-in-out .6s infinite; }
+@keyframes buddy-hop { 40% { transform: translateY(-10px) scale(1.06); } }
