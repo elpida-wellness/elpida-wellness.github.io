@@ -978,7 +978,7 @@
     showStep();
   })();
 
-  /* ---------- calm your body: havening, tapping and the butterfly hug, guided ---------- */
+  /* ---------- calm your body: havening and tapping, guided ---------- */
   (() => {
     // havening: one slow instruction at a time
     const havenSteps = [
@@ -993,11 +993,15 @@
     ];
     const haven = document.getElementById("haven"), hStep = document.getElementById("havenStep"), hGo = document.getElementById("havenGo");
     let hTimer = null, hi = 0;
-    const stopHaven = () => { clearInterval(hTimer); hTimer = null; haven.classList.remove("on"); hGo.textContent = "Start guiding me"; };
+    // the picture shows each move: stroking the arms, rubbing the palms, stroking the face
+    const havenFig = document.getElementById("havenFig");
+    const poses = ["arms", "arms", "arms", "palms", "face", "arms", "arms", "arms"];
+    const showHaven = (i) => { hStep.textContent = havenSteps[i]; havenFig.dataset.pose = poses[i]; };
+    const stopHaven = () => { clearInterval(hTimer); hTimer = null; haven.classList.remove("on"); hGo.textContent = "Start guiding me"; havenFig.dataset.pose = "arms"; };
     hGo.addEventListener("click", () => {
       if (hTimer) return stopHaven();
-      hi = 0; hStep.textContent = havenSteps[0]; haven.classList.add("on"); hGo.textContent = "Stop";
-      hTimer = setInterval(() => { hi++; if (hi >= havenSteps.length) return stopHaven(); hStep.textContent = havenSteps[hi]; }, 9000);
+      hi = 0; showHaven(0); haven.classList.add("on"); hGo.textContent = "Stop";
+      hTimer = setInterval(() => { hi++; if (hi >= havenSteps.length) return stopHaven(); showHaven(hi); }, 9000);
     });
 
     // EFT tapping: the points light up in order, seven taps each
@@ -1018,41 +1022,33 @@
     const stopTap = () => { clearInterval(tTimer); tTimer = null; dots.querySelectorAll("i").forEach((d) => d.classList.remove("now", "tap")); go.textContent = "Start tapping with me"; count.textContent = ""; };
     go.addEventListener("click", () => {
       if (tTimer) return stopTap();
-      let p = 0, taps = 0;
+      // ten taps on each point, then a short, quiet pause showing where to move next
+      const TAPS = 10, PAUSE = 3; // PAUSE is counted in beats of 650 ms — about two seconds
+      let p = 0, taps = 0, rest = 0;
       go.textContent = "Stop";
-      const show = () => {
+      const dotsFor = (n) => "●".repeat(n) + "○".repeat(TAPS - n);
+      const show = (next) => {
         dots.querySelectorAll("i").forEach((d, i) => d.classList.toggle("now", i === p));
-        name.innerHTML = `<b>${esc(points[p][0])}</b> — ${esc(points[p][1])}`;
+        name.innerHTML = `${next ? "Next: " : ""}<b>${esc(points[p][0])}</b> — ${esc(points[p][1])}`;
+        count.textContent = dotsFor(0);
       };
-      show();
+      show(false);
       tTimer = setInterval(() => {
+        if (rest > 0) { rest--; if (!rest) show(false); return; }
         const d = dots.children[p];
         d.classList.remove("tap"); void d.offsetWidth; d.classList.add("tap");
         S.key(true);
         taps++;
-        count.textContent = "●".repeat(taps) + "○".repeat(Math.max(0, 7 - taps));
-        if (taps >= 7) {
+        count.textContent = dotsFor(taps);
+        if (taps >= TAPS) {
           taps = 0; p++;
           if (p >= points.length) { stopTap(); name.textContent = "One full round. Take a slow breath out. How strong is the feeling now? Go again if you'd like."; return; }
-          setTimeout(show, 300);
+          rest = PAUSE;
+          setTimeout(() => show(true), 450);
         }
       }, 650);
     });
 
-    // butterfly hug: left, right, left, right — about one tap a second, for up to two minutes
-    const bfly = document.getElementById("butterfly"), bGo = document.getElementById("bflyGo");
-    let bTimer = null, side = 0, beats = 0;
-    const stopB = () => { clearInterval(bTimer); bTimer = null; bfly.classList.remove("l-on", "r-on"); bGo.textContent = "Tap along with me"; };
-    bGo.addEventListener("click", () => {
-      if (bTimer) return stopB();
-      beats = 0; bGo.textContent = "Stop";
-      bTimer = setInterval(() => {
-        side = 1 - side; beats++;
-        bfly.classList.toggle("l-on", side === 0); bfly.classList.toggle("r-on", side === 1);
-        S.key(true);
-        if (beats > 120) stopB();
-      }, 900);
-    });
   })();
 
   /* ---------- see a doctor: copy the words to say ---------- */

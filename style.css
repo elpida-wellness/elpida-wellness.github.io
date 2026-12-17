@@ -1068,10 +1068,7 @@ html[data-theme] .policy-page { background: var(--paper); }
 @keyframes tapped { 30% { transform: scale(1.9); } }
 .tap-side { display: grid; gap: 12px; justify-items: start; }
 .tap-name { font-size: 1.15rem; line-height: 1.5; min-height: 3em; }
-.tap-count { letter-spacing: .3em; color: var(--sun); min-height: 1.4em; }
-.butterfly { display: flex; justify-content: center; gap: 30px; padding: 10px 0; }
-.butterfly i { width: 54px; height: 54px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--line); transition: background-color .25s ease, transform .25s var(--ease-out); }
-.butterfly.l-on .l, .butterfly.r-on .r { background: var(--sun); transform: scale(1.12); }
+.tap-count { letter-spacing: .25em; font-size: 1.35rem; line-height: 1.2; color: var(--sun); min-height: 1.4em; }
 
 /* see a doctor */
 .doc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; margin-bottom: 18px; }
@@ -1128,3 +1125,45 @@ html[data-theme] .bar .wordmark, html.day .bar .wordmark { background-image: lin
 /* the loader's words leave first, so its ελπίδα never doubles up with the home page's */
 .loader > * { transition: opacity .3s ease; }
 .loader.done > * { opacity: 0; }
+
+/* ---------- little moving pictures for warmth and havening ---------- */
+.calm-lead { color: var(--ink) !important; font-size: 1.08em; }
+.warm-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.warm-pic { margin: 0; display: grid; justify-items: center; gap: 6px; text-align: center; }
+.warm-pic svg { width: 100%; max-width: 120px; height: auto; overflow: visible; }
+.warm-pic figcaption { font-size: .85rem; line-height: 1.35; color: var(--ink-soft); }
+.warm-halo { animation: halo 3.2s ease-in-out infinite; transform-origin: 60px 66px; }
+@keyframes halo { 50% { transform: scale(1.06); opacity: .85; } }
+.heat path, .steam path { fill: none; stroke-width: 4; stroke-linecap: round; }
+.heat path { stroke: #ff9a76; animation: rise 2.4s ease-in-out infinite; }
+.steam path { stroke: #ffffff; stroke-opacity: .95; animation: rise 2.8s ease-in-out infinite; }
+.steam.soft path { stroke: #ffffff; stroke-opacity: .8; stroke-width: 3; }
+.heat path:nth-child(2), .steam path:nth-child(2) { animation-delay: .6s; }
+.heat path:nth-child(3), .steam path:nth-child(3) { animation-delay: 1.2s; }
+@keyframes rise { 0% { transform: translateY(8px); opacity: 0; } 40% { opacity: 1; } 100% { transform: translateY(-10px); opacity: 0; } }
+.drops path { stroke: #4aa8ff; stroke-width: 4; stroke-linecap: round; animation: fall-drop 1.1s linear infinite; }
+.drops path:nth-child(2n) { animation-delay: .35s; } .drops path:nth-child(3n) { animation-delay: .7s; }
+@keyframes fall-drop { 0% { transform: translateY(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(42px); opacity: 0; } }
+
+.haven-fig { width: min(220px, 70%); height: auto; justify-self: center; }
+.haven-fig .pose { display: none; }
+.haven-fig[data-pose="arms"] .pose-arms, .haven-fig[data-pose="palms"] .pose-palms, .haven-fig[data-pose="face"] .pose-face { display: inline; }
+.haven-fig .hand { fill: #ffb3a7; stroke: #f08a7a; stroke-width: 1.5; }
+.haven-fig .trail { fill: none; stroke: url(#havenTrail); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 6 10; opacity: .7; animation: trail 1.6s linear infinite; }
+@keyframes trail { to { stroke-dashoffset: -32; } }
+.pose-arms .hand { animation: stroke-arm 3s ease-in-out infinite; }
+@keyframes stroke-arm { 0% { transform: translateY(0); opacity: 0; } 12% { opacity: 1; } 75% { transform: translateY(46px); opacity: 1; } 100% { transform: translateY(50px); opacity: 0; } }
+.pose-palms .h-left { animation: rub-l .9s ease-in-out infinite alternate; }
+.pose-palms .h-right { animation: rub-r .9s ease-in-out infinite alternate; }
+@keyframes rub-l { to { transform: translate(6px, 3px); } }
+@keyframes rub-r { to { transform: translate(-6px, -3px); } }
+.pose-face .h-left { animation: face-l 3s ease-in-out infinite; }
+.pose-face .h-right { animation: face-r 3s ease-in-out infinite; }
+@keyframes face-l { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: 1; } 75% { transform: translate(4px, 36px); opacity: 1; } 100% { transform: translate(4px, 40px); opacity: 0; } }
+@keyframes face-r { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: 1; } 75% { transform: translate(-4px, 36px); opacity: 1; } 100% { transform: translate(-4px, 40px); opacity: 0; } }
+@media (max-width: 420px) { .warm-pic figcaption { font-size: .78rem; } }
+
+/* two quieter doors under the help buttons: one for crisis, one for simply learning */
+.hero-more { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; }
+.hero-more .hero-break { margin-top: 0; }
+.hero-learn { background: rgba(255, 255, 255, .12); }

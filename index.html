@@ -9,9 +9,9 @@
        except YouTube thumbnails, which load only after the visitor agrees (shared/consent.js). -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https:; upgrade-insecure-requests">
   <meta name="referrer" content="no-referrer">
-  <link rel="stylesheet" href="fonts/fonts.css?v=21">
-  <link rel="stylesheet" href="style.css?v=21">
-  <script src="shared/early.js?v=21"></script>
+  <link rel="stylesheet" href="fonts/fonts.css?v=24">
+  <link rel="stylesheet" href="style.css?v=24">
+  <script src="shared/early.js?v=24"></script>
 </head>
 <body>
   <!-- Loading screen: fades out once every photo is downloaded and decoded (never longer than 8s) -->
@@ -118,7 +118,10 @@
             <span class="path-sub">Scroll to breathe and settle <span class="scroll-mouse" aria-hidden="true"><i></i></span></span>
           </a>
         </nav>
-        <a class="hero-break" href="#breaking">Panicking, overwhelmed or in a flashback? <b>Start here</b></a>
+        <div class="hero-more">
+          <a class="hero-break" href="#breaking">Panicking, overwhelmed or in a flashback? <b>Start here</b></a>
+          <a class="hero-break hero-learn" href="#know">Just here to learn? <b>About eating disorders</b></a>
+        </div>
       </div>
     </section>
 
@@ -211,15 +214,81 @@
       <div class="calm-grid">
         <article class="calm-card reveal">
           <h3>Get warm</h3>
-          <p>Hold a heating pad or hot water bottle against your tummy or chest, wrap up in a blanket, have a warm shower or bath, or hold a warm drink in both hands.</p>
+          <p class="calm-lead">Warmth tells your body it's safe to settle.</p>
+          <div class="warm-row" aria-hidden="true">
+            <figure class="warm-pic">
+              <svg viewBox="0 0 120 120">
+                <circle class="warm-halo" cx="60" cy="66" r="50" fill="#ffd9c7"/>
+                <g class="heat"><path d="M24 40q-6-8 0-16t0-16"/><path d="M96 40q6-8 0-16t0-16"/><path d="M60 22q-6-8 0-16"/></g>
+                <rect x="42" y="30" width="36" height="14" rx="5" fill="#e0564a"/>
+                <rect x="50" y="22" width="20" height="12" rx="4" fill="#b8392f"/>
+                <rect x="28" y="40" width="64" height="66" rx="22" fill="#ff7a6b"/>
+                <path d="M38 62h44M38 74h44M38 86h44" stroke="#ffb3a7" stroke-width="5" stroke-linecap="round"/>
+              </svg>
+              <figcaption>Heating pad or hot water bottle on your tummy or chest</figcaption>
+            </figure>
+            <figure class="warm-pic">
+              <svg viewBox="0 0 120 120">
+                <circle class="warm-halo" cx="60" cy="66" r="50" fill="#ffe7b8"/>
+                <g class="steam"><path d="M46 40q-7-9 0-18t0-18"/><path d="M60 40q-7-9 0-18t0-18"/><path d="M74 40q-7-9 0-18t0-18"/></g>
+                <path d="M84 60h6a12 12 0 0 1 0 24h-6" fill="none" stroke="#e8902c" stroke-width="7"/>
+                <path d="M32 50h54v36a18 18 0 0 1-18 18H50a18 18 0 0 1-18-18z" fill="#ffb347"/>
+                <rect x="32" y="50" width="54" height="9" rx="4" fill="#9a5a2a"/>
+                <path d="M51 74l8 8 8-8a5 5 0 0 0-8-6 5 5 0 0 0-8 6z" fill="#ff7a8a"/>
+              </svg>
+              <figcaption>A warm drink held in both hands</figcaption>
+            </figure>
+            <figure class="warm-pic">
+              <svg viewBox="0 0 120 120">
+                <circle class="warm-halo" cx="60" cy="66" r="50" fill="#d6ecff"/>
+                <path d="M86 108V24a10 10 0 0 0-10-10H62" fill="none" stroke="#8a93a6" stroke-width="5" stroke-linecap="round"/>
+                <path d="M40 30a22 12 0 0 1 44 0z" fill="#9aa3b5"/>
+                <g class="drops">
+                  <path d="M48 44v8"/><path d="M58 46v8"/><path d="M68 44v8"/><path d="M53 58v8"/><path d="M63 60v8"/><path d="M73 58v8"/>
+                </g>
+                <g class="steam soft"><path d="M34 96q-5-7 0-14t0-14"/><path d="M90 96q5-7 0-14"/></g>
+              </svg>
+              <figcaption>A warm shower or bath</figcaption>
+            </figure>
+          </div>
           <p class="calm-safe"><b>Warm, not hot.</b> Protect your skin and never fall asleep on a heating pad. Eating disorders can make you faint in hot water — sit down if you feel light-headed, and keep the door unlocked.</p>
           <p class="cite">Physical warmth lights up the same brain areas as feeling cared for, and warm baths eased depression in a small trial. <a href="https://doi.org/10.1177/0956797613492773" target="_blank" rel="noopener">Inagaki &amp; Eisenberger, <i>Psychological Science</i>, 2013</a> · <a href="https://doi.org/10.1186/s12906-017-1676-5" target="_blank" rel="noopener">Naumann et al., 2017</a> · <a href="https://doi.org/10.1001/jamapsychiatry.2016.1031" target="_blank" rel="noopener">Janssen et al., <i>JAMA Psychiatry</i>, 2016</a></p>
         </article>
 
         <article class="calm-card reveal">
           <h3>Havening</h3>
-          <p>Slow, soothing strokes on your own skin. Follow along:</p>
+          <p class="calm-lead">Slow, soothing strokes on your own skin. Watch, then follow along:</p>
           <div class="haven" id="haven">
+            <svg class="haven-fig" id="havenFig" viewBox="0 0 200 200" data-pose="arms" aria-hidden="true">
+              <defs>
+                <radialGradient id="havenGlow" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#ffd3e2"/><stop offset=".6" stop-color="#e7dcff"/><stop offset="1" stop-color="#d4ecff" stop-opacity="0"/></radialGradient>
+                <linearGradient id="havenTrail" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8fb1"/><stop offset="1" stop-color="#a98bff"/></linearGradient>
+              </defs>
+              <circle cx="100" cy="100" r="96" fill="url(#havenGlow)"/>
+              <path d="M60 104q40-20 80 0l12 92H48z" fill="#c9c0f0"/>
+              <rect x="38" y="100" width="20" height="86" rx="10" fill="#bdb2ec" transform="rotate(6 48 100)"/>
+              <rect x="142" y="100" width="20" height="86" rx="10" fill="#bdb2ec" transform="rotate(-6 152 100)"/>
+              <rect x="91" y="74" width="18" height="20" rx="6" fill="#d4cdf0"/>
+              <circle cx="100" cy="50" r="30" fill="#d4cdf0"/>
+              <path d="M86 50q5 4 10 0M104 50q5 4 10 0" fill="none" stroke="#262a45" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M92 62q8 6 16 0" fill="none" stroke="#262a45" stroke-width="2.6" stroke-linecap="round"/>
+              <circle cx="82" cy="60" r="5" fill="#ff9fb8" opacity=".6"/><circle cx="118" cy="60" r="5" fill="#ff9fb8" opacity=".6"/>
+              <g class="pose pose-arms">
+                <path class="trail" d="M48 106v50M152 106v50"/>
+                <ellipse class="hand h-left" cx="49" cy="108" rx="11" ry="8"/>
+                <ellipse class="hand h-right" cx="151" cy="108" rx="11" ry="8"/>
+              </g>
+              <g class="pose pose-palms">
+                <path class="trail" d="M84 150h32"/>
+                <ellipse class="hand h-left" cx="94" cy="150" rx="12" ry="9"/>
+                <ellipse class="hand h-right" cx="106" cy="150" rx="12" ry="9"/>
+              </g>
+              <g class="pose pose-face">
+                <path class="trail" d="M80 34q-6 20 4 38M120 34q6 20-4 38"/>
+                <ellipse class="hand h-left" cx="80" cy="34" rx="8" ry="10"/>
+                <ellipse class="hand h-right" cx="120" cy="34" rx="8" ry="10"/>
+              </g>
+            </svg>
             <p class="haven-step" id="havenStep" aria-live="polite">Cross your arms and rest your palms on your shoulders.</p>
             <div class="haven-pulse" aria-hidden="true"><i></i></div>
             <button class="btn btn-solid" type="button" id="havenGo">Start guiding me</button>
@@ -229,7 +298,7 @@
 
         <article class="calm-card calm-wide reveal">
           <h3>EFT tapping</h3>
-          <p>Tap gently with two fingertips, about seven times on each point, while you say: <em>"Even though I feel this, I'm okay right now."</em></p>
+          <p>Tap gently with two fingertips, about ten times on each point, while you say: <em>"Even though I feel this, I'm okay right now."</em></p>
           <div class="tap-guide">
             <svg class="tap-figure" viewBox="0 0 220 260" aria-hidden="true">
               <path class="tap-body" d="M110 18c30 0 50 22 50 54s-20 58-50 58-50-26-50-58 20-54 50-54zM70 150c-24 8-40 26-44 60l-4 50h176l-4-50c-4-34-20-52-44-60-12 10-26 14-40 14s-28-4-40-14z"/>
@@ -245,13 +314,6 @@
           <p class="cite">Trials found EFT lowered anxiety and cortisol, though researchers still debate whether the exact points matter or the calm, focused attention does. <a href="https://doi.org/10.1097/NMD.0b013e31826b9fc1" target="_blank" rel="noopener">Church et al., 2012</a> · <a href="https://doi.org/10.1097/NMD.0000000000000483" target="_blank" rel="noopener">Clond, meta-analysis, 2016</a> (both <i>Journal of Nervous and Mental Disease</i>)</p>
         </article>
 
-        <article class="calm-card reveal">
-          <h3>Butterfly hug</h3>
-          <p>Cross your arms over your chest so your hands rest below your collarbones. Tap left, then right, slowly — like a heartbeat. Breathe out as you tap. Or tap your knees, left and right.</p>
-          <div class="butterfly" id="butterfly" aria-hidden="true"><i class="l"></i><i class="r"></i></div>
-          <button class="btn btn-line" type="button" id="bflyGo">Tap along with me</button>
-          <p class="cite">Created to help people after disasters. Research on it is still small, so think of it as a gentle extra — like the self-soothing touch studied above.</p>
-        </article>
       </div>
     </section>
 
@@ -804,11 +866,11 @@
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/ScrollTrigger.min.js"></script>
   <script src="vendor/lenis.min.js"></script>
-  <script src="shared/helplines.js?v=21"></script>
-  <script src="shared/resources.js?v=21"></script>
-  <script src="shared/config.js?v=21"></script>
-  <script src="shared/consent.js?v=21"></script>
-  <script src="shared/sound.js?v=21"></script>
-  <script src="script.js?v=21"></script>
+  <script src="shared/helplines.js?v=24"></script>
+  <script src="shared/resources.js?v=24"></script>
+  <script src="shared/config.js?v=24"></script>
+  <script src="shared/consent.js?v=24"></script>
+  <script src="shared/sound.js?v=24"></script>
+  <script src="script.js?v=24"></script>
 </body>
 </html>
