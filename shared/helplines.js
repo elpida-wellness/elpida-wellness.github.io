@@ -1,4 +1,4 @@
-// Helpline data for Bloom Within.
+// Helpline data for Elpida.
 // Every number and link checked against the services' own websites on 29 October 2026.
 // Re-check these numbers every few months — services change.
 window.BLOOM_HELPLINES = {

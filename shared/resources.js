@@ -1,4 +1,4 @@
-// Community, books, podcasts, research and nourishment data for Bloom Within.
+// Community, books, podcasts, research and nourishment data for Elpida.
 // Every link, ISBN, Spotify show and DOI was checked on 29 October 2026.
 window.BLOOM_RESOURCES = {
   communities: [

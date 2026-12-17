@@ -43,7 +43,7 @@ window.BLOOM_CONSENT = (() => {
     const policy = document.body.dataset.policy || "privacy.html";
     box.innerHTML = `
       <p class="consent-title">Your privacy</p>
-      <p>Bloom Within has <b>no ads, no analytics and no tracking</b>, and sets no tracking cookies. Your settings and notes stay on this device.</p>
+      <p>Elpida has <b>no ads, no analytics and no tracking</b>, and sets no tracking cookies. Your settings and notes stay on this device.</p>
       <p>Video thumbnails come from YouTube, which would see your IP address — so they stay hidden unless you allow them.${hasAnalytics ? " We'd also like to count visits with privacy-friendly analytics, only if you agree." : ""}</p>
       ${detailed ? `<div class="consent-opts">
         <label><input type="checkbox" checked disabled> On-device settings <span>(needed for the site to remember your choices)</span></label>

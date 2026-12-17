@@ -1086,3 +1086,13 @@ html[data-theme] .policy-page { background: var(--paper); }
 .doc-copied { min-height: 1.2em; font-size: .9rem; font-weight: 600; }
 .doc-urgent { box-shadow: inset 0 0 0 1.5px #e8455f; }
 @media (max-width: 600px) { .tap-guide { grid-template-columns: 1fr; } .tap-side { grid-row: 2; } }
+
+/* ---------- Elpida: the Greek word in a classical italic ---------- */
+.greek { font-family: "Elpida Greek", "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 500; letter-spacing: 0; }
+.mark .greek { margin-left: .4em; font-size: .92em; opacity: .7; }
+.loader-mark .greek { margin-left: .2em; opacity: .75; }
+.loader-tag { font-size: .95rem; color: rgba(244, 241, 255, .75); margin-top: -8px; }
+.hero-brand { margin-bottom: 10px; font-size: clamp(.95rem, .9rem + .3vw, 1.1rem); letter-spacing: .02em; color: rgba(244, 241, 255, .85); }
+.hero-brand .greek { font-size: 1.35em; color: #fff; }
+.close-inner .legal b { font-family: var(--display); }
+@media (max-width: 600px) { .mark .greek { display: none; } }

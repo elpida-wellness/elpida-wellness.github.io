@@ -2015,7 +2015,7 @@
     });
     upiBtn.addEventListener("click", () => {
       if (!C.upiId) return soon();
-      location.href = `upi://pay?pa=${encodeURIComponent(C.upiId)}&pn=${encodeURIComponent(C.upiName || "Bloom Within")}&cu=INR${amount ? `&am=${amount}` : ""}`;
+      location.href = `upi://pay?pa=${encodeURIComponent(C.upiId)}&pn=${encodeURIComponent(C.upiName || "Elpida")}&cu=INR${amount ? `&am=${amount}` : ""}`;
       dmsg.textContent = "Opening your UPI app… (this works on phones with a UPI app installed). Thank you!";
     });
     render();

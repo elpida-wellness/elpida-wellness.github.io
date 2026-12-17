@@ -17,7 +17,7 @@
       Object.keys(localStorage).filter((k) => k.startsWith("bloom-")).forEach((k) => { localStorage.removeItem(k); n++; });
     } catch (e) {}
     document.getElementById("clearMsg").textContent = n
-      ? "Done. Everything Bloom Within saved on this device has been deleted."
+      ? "Done. Everything Elpida saved on this device has been deleted."
       : "There was nothing saved on this device.";
   });
 })();
