@@ -151,6 +151,20 @@
     }
   };
 
+  /* glowing headings: each animated word carries its own slice of one sunrise gradient,
+     so the colours flow across the whole heading instead of restarting on every word */
+  const alignGlow = () => document.querySelectorAll(".glow").forEach((h) => {
+    const words = h.querySelectorAll(".w"); if (!words.length) return;
+    const box = h.getBoundingClientRect();
+    words.forEach((w) => {
+      w.style.backgroundSize = `${box.width}px 100%`;
+      w.style.backgroundPosition = `${box.left - w.getBoundingClientRect().left}px 0`;
+    });
+  });
+  let glowTimer;
+  window.addEventListener("resize", () => { clearTimeout(glowTimer); glowTimer = setTimeout(alignGlow, 150); });
+  document.fonts && document.fonts.ready.then(() => alignGlow());
+
   function build() {
     if (!hasGSAP) {
       // GSAP failed to load: show everything as a plain page.
@@ -185,6 +199,7 @@
         gsap.utils.toArray(".chapter-head h2, .close-big").forEach((h) => {
           blurIn(splitWords(h), { scrollTrigger: { trigger: h, start: "top 86%", once: true } });
         });
+        alignGlow();
       }
 
       // 2. Intro: the full-screen night photo settles into its place in the grid.

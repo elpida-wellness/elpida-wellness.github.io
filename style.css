@@ -1223,3 +1223,18 @@ html:not(.js) .loader { display: none; }
 .noscript-title { font-family: var(--display); font-size: 1.4rem; font-weight: 600; margin-bottom: 8px; }
 .noscript-help ul { padding-left: 1.2em; margin-top: 8px; display: grid; gap: 6px; }
 .noscript-help a { color: #ffcf9e; font-weight: 600; }
+
+/* ---------- a few big headings glow in the same sunrise colours as ελπίδα ---------- */
+.glow { width: fit-content; max-width: 100%; }
+.glow, .glow .w {
+  background-image: linear-gradient(100deg, #ffe7a3 0%, #ffbd80 35%, #ff95a8 68%, #f4a9dc 100%);
+  background-repeat: no-repeat; -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.glow:has(.w) { background-image: none; }
+.glow:not(.close-big) { filter: drop-shadow(0 0 22px rgba(255, 170, 120, .28)); }
+/* on light backgrounds the same colours, deeper, so the words stay readable */
+html.day .glow:not(.close-big), html.day .glow:not(.close-big) .w,
+html[data-theme] .glow:not(.close-big), html[data-theme] .glow:not(.close-big) .w {
+  background-image: linear-gradient(100deg, #d97a2b 0%, #d9506e 55%, #a24bb0 100%); filter: none;
+}
+html.day .glow:not(.close-big):has(.w), html[data-theme] .glow:not(.close-big):has(.w) { background-image: none; }
