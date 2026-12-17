@@ -2,7 +2,13 @@
 // Effects and music each have their own switch, and one button turns everything off.
 window.BLOOM_SOUND = (() => {
   const st = { sfx: true, music: false, vol: 0.7 };
-  try { Object.assign(st, JSON.parse(localStorage.getItem("elpida-sound") || "{}")); } catch (e) {}
+  // saved settings are checked before use, so damaged or edited data can't break the sound engine
+  try {
+    const saved = JSON.parse(localStorage.getItem("elpida-sound") || "{}") || {};
+    if (typeof saved.sfx === "boolean") st.sfx = saved.sfx;
+    if (typeof saved.music === "boolean") st.music = saved.music;
+    if (Number.isFinite(saved.vol)) st.vol = Math.min(1, Math.max(0, saved.vol));
+  } catch (e) {}
   const save = () => { try { localStorage.setItem("elpida-sound", JSON.stringify(st)); } catch (e) {} };
   const subs = [];
   const changed = () => { save(); subs.forEach((fn) => fn(st)); };

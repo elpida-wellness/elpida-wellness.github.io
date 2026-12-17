@@ -3,6 +3,8 @@ window.BLOOM_CONFIG = {
   // Email check-ins: the "action" address of a sign-up form from your email service,
   // e.g. "https://buttondown.com/api/emails/embed-subscribe/YOURNAME" or "https://formspree.io/f/abcdwxyz".
   emailFormAction: "",
+  // When you fill it in, also add that service's address to "form-action" in the
+  // Content-Security-Policy line near the top of index.html, e.g. form-action 'self' https://buttondown.com;
 
   // Donations through PayPal. Fill in ONE of these — never your email address, which would be public here.
   // Both only send donors to PayPal's own secure page; neither gives anyone access to your account.

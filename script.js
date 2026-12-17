@@ -2005,7 +2005,7 @@
       }
       // hand the sign-up to the email service in a new tab, so its own confirmation step can run
       const f = document.createElement("form");
-      f.method = "post"; f.action = C.emailFormAction; f.target = "_blank";
+      f.method = "post"; f.action = C.emailFormAction; f.target = "_blank"; f.rel = "noopener noreferrer";
       const add = (name, value) => { const i = document.createElement("input"); i.type = "hidden"; i.name = name; i.value = value; f.appendChild(i); };
       add("email", form.email.value.trim());
       if (form.checkin.checked) add("tag", "check-in");

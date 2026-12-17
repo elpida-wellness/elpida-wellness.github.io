@@ -1216,3 +1216,10 @@ html[data-theme] .bar .wordmark, html.day .bar .wordmark { background-image: lin
   .kar-list a:hover .kar-go { background: #fff7fb; color: #1a1030; opacity: 1; }
 }
 .kar-list li.picked a::after { opacity: 1; }
+
+/* without JavaScript nothing would ever hide the loading screen, so it only shows when scripts run */
+html:not(.js) .loader { display: none; }
+.noscript-help { position: relative; z-index: 60; max-width: 46rem; margin: 90px auto 0; padding: 24px; border-radius: 22px; background: #0e1130; color: #f4f1ff; line-height: 1.6; }
+.noscript-title { font-family: var(--display); font-size: 1.4rem; font-weight: 600; margin-bottom: 8px; }
+.noscript-help ul { padding-left: 1.2em; margin-top: 8px; display: grid; gap: 6px; }
+.noscript-help a { color: #ffcf9e; font-weight: 600; }
