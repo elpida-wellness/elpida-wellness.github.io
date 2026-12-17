@@ -1096,3 +1096,35 @@ html[data-theme] .policy-page { background: var(--paper); }
 .hero-brand .greek { font-size: 1.35em; color: #fff; }
 .close-inner .legal b { font-family: var(--display); }
 @media (max-width: 600px) { .mark .greek { display: none; } }
+
+/* ---------- the ελπίδα wordmark: big, in a sunrise gradient ---------- */
+.wordmark {
+  display: inline-block; padding: 0 .1em .08em; line-height: 1.05; letter-spacing: 0;
+  font-family: "Elpida Greek", "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 500;
+  background: linear-gradient(100deg, #ffe7a3 0%, #ffbd80 35%, #ff95a8 68%, #f4a9dc 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 0 22px rgba(255, 170, 120, .35));
+}
+.loader-mark { display: grid; justify-items: center; gap: 4px; font-size: 1rem; }
+.loader-mark .wordmark { font-size: clamp(4.5rem, 3rem + 9vw, 9rem); animation: dawn-in 1.4s var(--ease-out) both; }
+.loader-en, .hero-en { font-family: var(--body); font-weight: 500; letter-spacing: .22em; text-transform: uppercase; }
+.loader-en { font-size: clamp(.9rem, .85rem + .4vw, 1.15rem); color: rgba(244, 241, 255, .8); }
+.loader-tag { margin-top: 4px; }
+@keyframes dawn-in { from { opacity: 0; transform: translateY(8px); filter: blur(8px) drop-shadow(0 0 0 transparent); } }
+
+.hero-copy .hero-name { display: grid; justify-items: center; gap: 2px; margin: 0 0 6px; font-size: 1rem; line-height: 1; letter-spacing: 0; }
+.hero-name .wordmark { font-size: clamp(4.5rem, 2rem + 10vw, 9.5rem); }
+.hero-en { font-size: clamp(.85rem, .8rem + .35vw, 1.05rem); color: rgba(244, 241, 255, .85); }
+.hero-en em { font-size: 1.3em; letter-spacing: 0; text-transform: none; color: #ffcfa8; }
+.hero-lead { font-family: var(--display); font-size: clamp(2rem, 1rem + 4vw, 4.2rem); font-weight: 600; line-height: 1; letter-spacing: -.035em; margin: 12px 0 18px; }
+
+/* header: ελπίδα first and larger, the English after it */
+.mark { display: inline-flex; align-items: baseline; gap: .4em; }
+.mark .wordmark { font-size: 1.6em; padding: 0 .06em; filter: none; }
+.mark-en { font-size: .85em; opacity: .8; }
+/* on light backgrounds the gradient turns deeper so it stays readable */
+html[data-theme] .bar .wordmark, html.day .bar .wordmark { background-image: linear-gradient(100deg, #d97a2b, #d9506e 60%, #a24bb0); }
+@media (max-width: 480px) { .mark-en { display: none; } }
+/* the loader's words leave first, so its ελπίδα never doubles up with the home page's */
+.loader > * { transition: opacity .3s ease; }
+.loader.done > * { opacity: 0; }

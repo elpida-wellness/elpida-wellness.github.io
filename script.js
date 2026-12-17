@@ -181,7 +181,7 @@
 
       // Headings come into focus word by word, like eyes adjusting to the light.
       if (!still) {
-        blurIn(splitWords(document.querySelector(".hero-copy h1")), { delay: 0.15 });
+        blurIn(splitWords(document.querySelector(".hero-lead")), { delay: 0.5 });
         gsap.utils.toArray(".chapter-head h2, .close-big").forEach((h) => {
           blurIn(splitWords(h), { scrollTrigger: { trigger: h, start: "top 86%", once: true } });
         });

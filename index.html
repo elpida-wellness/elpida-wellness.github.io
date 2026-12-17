@@ -9,14 +9,14 @@
        except YouTube thumbnails, which load only after the visitor agrees (shared/consent.js). -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; font-src 'self'; media-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https:; upgrade-insecure-requests">
   <meta name="referrer" content="no-referrer">
-  <link rel="stylesheet" href="fonts/fonts.css?v=19">
-  <link rel="stylesheet" href="style.css?v=19">
-  <script src="shared/early.js?v=19"></script>
+  <link rel="stylesheet" href="fonts/fonts.css?v=20">
+  <link rel="stylesheet" href="style.css?v=20">
+  <script src="shared/early.js?v=20"></script>
 </head>
 <body>
   <!-- Loading screen: fades out once every photo is downloaded and decoded (never longer than 8s) -->
   <div class="loader" id="loader" role="status" aria-live="polite">
-    <p class="loader-mark">Elpida <span class="greek" lang="el">ελπίδα</span></p>
+    <p class="loader-mark"><span class="wordmark" lang="el">ελπίδα</span><span class="loader-en">Elpida · Greek for hope</span></p>
     <p class="loader-tag">Hope, one gentle step at a time</p>
     <div class="loader-track"><i id="loaderBar"></i></div>
     <p class="loader-text" id="loaderText">Waiting for the sky…</p>
@@ -41,7 +41,7 @@
   </a>
 
   <header class="bar" id="bar">
-    <a href="#top" class="mark" aria-label="Elpida, back to the top">Elpida<span class="greek" lang="el" aria-hidden="true">ελπίδα</span></a>
+    <a href="#top" class="mark" aria-label="Elpida, back to the top"><span class="wordmark" lang="el" aria-hidden="true">ελπίδα</span><span class="mark-en">Elpida</span></a>
     <nav aria-label="Sections">
       <button class="pill menu" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
       <ul id="menu">
@@ -103,8 +103,8 @@
       <div class="hero-shot" id="heroShot" aria-hidden="true"><img data-photo="1770669252538-234aa444da99" alt=""></div>
       <div class="hero-copy" id="heroCopy">
         <p class="hero-note">This site offers support and information — <em>not</em> medical advice. If you're unwell or in danger, please contact a doctor or emergency services.</p>
-        <p class="hero-brand"><span class="greek" lang="el">ελπίδα</span> · <span>elpída</span> · Greek for <em>hope</em></p>
-        <h1>You are not alone.</h1>
+        <h1 class="hero-name"><span class="wordmark" lang="el">ελπίδα</span><span class="hero-en">Elpida · Greek for <em>hope</em></span></h1>
+        <p class="hero-lead">You are not alone.</p>
         <p class="hero-sub">Eating disorders are serious, treatable illnesses — <em>not</em> choices, not vanity, not your fault. However dark it feels right now, <em>morning comes.</em></p>
         <nav class="hero-paths" aria-label="Choose how you'd like help">
           <a href="#help" class="path path-fast">
@@ -804,11 +804,11 @@
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/ScrollTrigger.min.js"></script>
   <script src="vendor/lenis.min.js"></script>
-  <script src="shared/helplines.js?v=19"></script>
-  <script src="shared/resources.js?v=19"></script>
-  <script src="shared/config.js?v=19"></script>
-  <script src="shared/consent.js?v=19"></script>
-  <script src="shared/sound.js?v=19"></script>
-  <script src="script.js?v=19"></script>
+  <script src="shared/helplines.js?v=20"></script>
+  <script src="shared/resources.js?v=20"></script>
+  <script src="shared/config.js?v=20"></script>
+  <script src="shared/consent.js?v=20"></script>
+  <script src="shared/sound.js?v=20"></script>
+  <script src="script.js?v=20"></script>
 </body>
 </html>
