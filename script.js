@@ -824,7 +824,7 @@
     const ideas = [
       { title: "Call or text someone", img: pic("1758876201450-cf77ab8b95bc"), text: "You don't have to explain everything. \"Can you talk for a bit?\" is enough — or just talk about anything else.", actions: [{ label: "Write a message", href: "sms:?&body=" + encodeURIComponent("Hey, can you talk for a bit? I'm having a hard moment.") }] },
       { title: "Talk it through", img: pic("1488509082528-cefbba5ad692"), text: "Use the gentle check-in below. If you'd like an AI companion, Wysa is an anonymous, evidence-based option — it's no substitute for people or for crisis care.", actions: [{ label: "Start the check-in", go: "companion" }, { label: "Wysa ↗", href: "https://www.wysa.com/", ext: true }] },
-      { title: "Dance it out", img: "https://i.ytimg.com/vi/gkstiMe2Ybs/hqdefault.jpg", youtube: true, text: "Put on a Just Dance video and copy the dancers. Silly, sweaty and impossible to do while thinking about food.", actions: [{ label: "Watch on YouTube ↗", href: "https://www.youtube.com/watch?v=gkstiMe2Ybs", ext: true }, { label: "More Just Dance ↗", href: "https://www.youtube.com/@justdancegame", ext: true }] },
+      { title: "Dance it out", img: "images/thumbs/gkstiMe2Ybs.jpg", text: "Put on a Just Dance video and copy the dancers. Silly, sweaty and impossible to do while thinking about food.", actions: [{ label: "Watch on YouTube ↗", href: "https://www.youtube.com/watch?v=gkstiMe2Ybs", ext: true }, { label: "More Just Dance ↗", href: "https://www.youtube.com/@justdancegame", ext: true }] },
       { title: "Make a Pinterest board", img: pic("1763307411452-43cfd9f516ce"), text: "Collect things that make you feel calm, hopeful or excited — places you'd love to visit, colours, art, room ideas, future plans. Keep it free of bodies and diet content.", actions: [{ label: "Open Pinterest ↗", href: "https://www.pinterest.com/", ext: true }, { label: "How to make a board ↗", href: "https://help.pinterest.com/en/article/create-a-board", ext: true }] },
       { title: "Make something", img: pic("1593037515490-c4d56a9ff5ff"), text: "Draw, paint, colour, knit, play an instrument. Busy hands quiet a busy mind — it doesn't have to be good.", actions: [] },
       { title: "Step outside", img: pic("1758438919146-f3f59a6d2544"), text: "Walk around the block. Name five colours you can see. Fresh air and a change of scene can break the loop.", actions: [] },
@@ -836,7 +836,7 @@
       <div class="delay reveal"><p><b>Try a ten-minute delay.</b> Start the wave timer, pick something below, and check back in when it's done.</p>
       <button class="btn btn-solid" type="button" data-go="surf">Start a 10-minute delay</button></div>` +
       ideas.map((d) => `<article class="idea reveal">
-        <span class="idea-pic${d.youtube ? " yt-thumb" : ""}"><img ${d.youtube ? "data-consent-src" : "src"}="${esc(d.img)}" alt="" loading="lazy"></span>
+        <span class="idea-pic"><img src="${esc(d.img)}" alt="" loading="lazy"></span>
         <div class="idea-body"><h3>${esc(d.title)}</h3><p>${esc(d.text)}</p>
         <div class="idea-actions">${d.actions.map((a) => a.go
           ? `<button class="chip" type="button" data-go="${a.go}">${esc(a.label)}</button>`
@@ -1058,12 +1058,6 @@
     try { await navigator.clipboard.writeText(words); out.textContent = "Copied. You can paste it into a message or your notes."; }
     catch (e) { out.textContent = "Couldn't copy here — you can show this screen to the doctor instead."; }
   });
-
-  /* ---------- YouTube thumbnails: only fetched once the visitor allows it (see shared/consent.js) ---------- */
-  window.BLOOM_CONSENT.onGrant("media",
-    () => document.querySelectorAll("img[data-consent-src]").forEach((img) => { img.src = img.dataset.consentSrc; }),
-    () => document.querySelectorAll("img[data-consent-src]").forEach((img) => img.removeAttribute("src")));
-  document.addEventListener("click", (e) => { if (e.target.closest("[data-show-thumbs]")) { e.preventDefault(); window.BLOOM_CONSENT.open(); } });
 
   /* ---------- talk it through: a small, honest, scripted check-in ---------- */
   const companion = (() => {
@@ -1791,15 +1785,19 @@
     document.getElementById("watchGroups").innerHTML = groups.map((gr) => `<div class="watch-group reveal">
         <div class="wg-head"><div><h3>${esc(gr.title)}</h3><p>${esc(gr.note)}</p></div><a class="chip" href="${esc(gr.more[1])}" target="_blank" rel="noopener">${esc(gr.more[0])} ↗</a></div>
         <div class="vids">${gr.videos.map(([id, title, by]) => `<a class="vid" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">
-          <span class="vid-thumb yt-thumb"><img data-consent-src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><i class="vid-play" aria-hidden="true"></i></span>
+          <span class="vid-thumb"><img src="images/thumbs/${id}.jpg" alt="" loading="lazy"><i class="vid-play" aria-hidden="true"></i></span>
           <span class="vid-title">${esc(title)}</span><span class="vid-by">${esc(by)}</span></a>`).join("")}</div></div>`).join("");
 
-    const songs = [["Closer", "The Chainsmokers ft. Halsey"], ["Cheap Thrills", "Sia"], ["Cake by the Ocean", "DNCE"], ["Can't Stop the Feeling!", "Justin Timberlake"],
-      ["This Is What You Came For", "Calvin Harris ft. Rihanna"], ["Work from Home", "Fifth Harmony"], ["Treat You Better", "Shawn Mendes"], ["Into You", "Ariana Grande"],
-      ["Send My Love (To Your New Lover)", "Adele"], ["Starboy", "The Weeknd ft. Daft Punk"], ["Don't Let Me Down", "The Chainsmokers ft. Daya"], ["Love Yourself", "Justin Bieber"],
-      ["Hymn for the Weekend", "Coldplay"], ["7 Years", "Lukas Graham"], ["Side to Side", "Ariana Grande ft. Nicki Minaj"], ["Cold Water", "Major Lazer ft. Justin Bieber & MØ"]];
+    // [title, artist, album cover] — covers from each song's original release, stored on this site
+    const songs = [["Closer", "The Chainsmokers ft. Halsey", "closer"], ["Cheap Thrills", "Sia", "cheap-thrills"], ["Cake by the Ocean", "DNCE", "cake-by-the-ocean"],
+      ["Can't Stop the Feeling!", "Justin Timberlake", "cant-stop-the-feeling"], ["This Is What You Came For", "Calvin Harris ft. Rihanna", "this-is-what-you-came-for"],
+      ["Work from Home", "Fifth Harmony", "work-from-home"], ["Treat You Better", "Shawn Mendes", "treat-you-better"], ["Into You", "Ariana Grande", "into-you"],
+      ["Send My Love (To Your New Lover)", "Adele", "send-my-love"], ["Starboy", "The Weeknd ft. Daft Punk", "starboy"], ["Don't Let Me Down", "The Chainsmokers ft. Daya", "dont-let-me-down"],
+      ["Love Yourself", "Justin Bieber", "love-yourself"], ["Hymn for the Weekend", "Coldplay", "hymn-for-the-weekend"], ["7 Years", "Lukas Graham", "7-years"],
+      ["Side to Side", "Ariana Grande ft. Nicki Minaj", "side-to-side"], ["Cold Water", "Major Lazer ft. Justin Bieber & MØ", "cold-water"]];
     const list = document.getElementById("karList");
-    list.innerHTML = songs.map(([t, a]) => `<li><a href="${esc(yt(`${t} ${a} karaoke lyrics`))}" target="_blank" rel="noopener">
+    list.innerHTML = songs.map(([t, a, cover]) => `<li><a href="${esc(yt(`${t} ${a} karaoke lyrics`))}" target="_blank" rel="noopener">
+        <img class="kar-cover" src="images/karaoke/${cover}.jpg" alt="" loading="lazy" width="48" height="48">
         <span class="kar-title">${esc(t)}</span><span class="kar-artist">${esc(a)}</span><span class="kar-go" aria-hidden="true">Sing ↗</span></a></li>`).join("");
     document.getElementById("karShuffle").addEventListener("click", () => {
       const items = [...list.children];
@@ -2036,8 +2034,12 @@
     custom.addEventListener("input", () => { const v = Math.round(Number(custom.value) * 100) / 100; amount = v > 0 && v <= 100000 ? v : null; amtEl.querySelectorAll("[data-amt]").forEach((x) => x.setAttribute("aria-checked", "false")); });
     const soon = () => { dmsg.textContent = "Thank you so much for thinking of it. Donations are opening very soon."; };
     document.getElementById("payPal").addEventListener("click", () => {
-      if (!C.paypalMe) return soon();
-      const url = `https://www.paypal.com/paypalme/${encodeURIComponent(C.paypalMe)}${amount ? `/${amount}${cur}` : ""}`;
+      // Only a public PayPal.me name or a Donate-button ID is ever used — never an email address.
+      const me = (C.paypalMe || "").trim(), button = (C.paypalDonateButtonId || "").trim();
+      if (!/^[A-Za-z0-9]{1,40}$/.test(me) && !/^[A-Z0-9]{6,20}$/.test(button)) return soon();
+      const url = /^[A-Za-z0-9]{1,40}$/.test(me)
+        ? `https://www.paypal.com/paypalme/${me}${amount ? `/${amount}${cur}` : ""}`
+        : `https://www.paypal.com/donate/?hosted_button_id=${button}`;
       window.open(url, "_blank", "noopener");
       dmsg.textContent = "PayPal has opened in a new tab. Thank you — truly.";
     });
